@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramallo Turismo — Naturaleza, río e historia en el Paraná</title>
+  <meta name="description" content="Guía turística de Ramallo: cabañas, posadas, gastronomía ribereña, rutas temáticas, patrimonio con QR, info del río Paraná y cuponera de beneficios.">
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-dark: #09323d;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-light: #fef3c7;
+      --teal-soft: #e0f2fe;
+      --green-soft: #dcfce7;
+      --green-text: #166534;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* Navbar */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--primary); font-size: 1.2rem; text-decoration: none; }
+    .brand span { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; letter-spacing: 0.5px; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
+    nav a:hover { color: var(--primary); }
+    .btn-nav { background: var(--primary); color: #fff !important; padding: 7px 14px; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 58px 24px 76px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+      color: #fde68a;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); max-width: 840px; margin: 0 auto 12px; line-height: 1.2; }
+    .hero p { max-width: 680px; margin: 0 auto 28px; color: #e2e8f0; font-size: 1.06rem; }
+    .hero-search {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 8px;
+      border-radius: 12px;
+      display: flex;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    }
+    .hero-search input {
+      flex: 1;
+      border: none;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      outline: none;
+      color: var(--text);
+    }
+    .hero-search button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hero-search button:hover { background: var(--accent-hover); }
+
+    /* Quick Widgets Bar */
+    .widgets-wrap {
+      max-width: 1120px;
+      margin: -38px auto 36px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .widget-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 8px 20px rgba(15,76,92,0.08);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .widget-icon {
+      font-size: 1.75rem;
+      background: #f1f5f9;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .widget-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .widget-val { font-size: 1.08rem; font-weight: 800; color: var(--primary); }
+    .widget-sub { font-size: 0.84rem; color: var(--muted); }
+
+    /* Container & Section Headers */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 48px 0 20px;
+    }
+    .sec-head h2 { font-size: 1.6rem; color: var(--primary); }
+    .sec-head p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Filter Pills */
+    .filters-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .pill.active, .pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .zone-select {
+      padding: 8px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.06); }
+    .card.featured-card { border: 2px solid var(--primary); background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--teal-soft);
+      color: #0369a1;
+    }
+    .badge-avail {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--green-soft);
+      color: var(--green-text);
+    }
+    .badge-star {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--accent-light);
+      color: #92400e;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--text); }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 12px; }
+    .card-meta { font-size: 0.84rem; color: var(--text); margin-bottom: 8px; }
+    .amenities { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+    .card-actions { display: flex; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .btn-sm {
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #f1f5f9; color: var(--primary); }
+
+    /* Itinerarios & Rutas */
+    .route-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .route-card h4 { color: var(--primary); font-size: 1.08rem; margin-bottom: 6px; }
+    .route-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Patrimonio QR Section (Integrada en index.html) */
+    .patrimonio-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-top: 16px;
+    }
+    .patrimonio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .audio-bar {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .play-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .sites-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .site-pill-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .site-pill-card:hover, .site-pill-card.selected {
+      border-color: var(--primary);
+      background: var(--teal-soft);
+    }
+    .site-pill-card strong { display: block; font-size: 0.92rem; color: var(--primary); }
+    .site-pill-card span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Cuponera */
+    .voucher-card {
+      background: var(--card);
+      border: 2px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .voucher-tag {
+      background: var(--accent-light);
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    /* CTA Sumar Prestador */
+    .cta-partner {
+      background: linear-gradient(135deg, var(--primary) 0%, #155e75 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .cta-partner h3 { font-size: 1.45rem; margin-bottom: 6px; }
+    .cta-partner p { color: #e0f2fe; max-width: 620px; font-size: 0.96rem; }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    /* Asistente IA Flotante */
+    .chat-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 99px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      cursor: pointer;
+      z-index: 200;
+    }
+    .chat-box {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      right: 22px;
+      width: 330px;
+      max-width: calc(100vw - 44px);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.2);
+      overflow: hidden;
+      z-index: 200;
+    }
+    .chat-head { background: var(--primary); color: #fff; padding: 14px 16px; font-weight: 700; display: flex; justify-content: space-between; }
+    .chat-body { padding: 14px; height: 220px; overflow-y: auto; font-size: 0.88rem; display: flex; flex-direction: column; gap: 10px; }
+    .msg-bot { background: #f1f5f9; padding: 10px 12px; border-radius: 10px; color: var(--text); }
+    .msg-user { background: var(--primary); color: #fff; padding: 10px 12px; border-radius: 10px; align-self: flex-end; }
+    .chat-foot { display: flex; border-top: 1px solid var(--border); }
+    .chat-foot input { flex: 1; border: none; padding: 10px; outline: none; font-size: 0.88rem; }
+    .chat-foot button { background: var(--accent); color: #fff; border: none; padding: 0 14px; font-weight: 700; cursor: pointer; }
+
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">RAMALLO TURISMO <span>RAMAYOTURISMO.COM</span></a>
+    <nav>
+      <a href="#explorar">Alojamiento y Gastronomía</a>
+      <a href="#rutas">Itinerarios y Rutas</a>
+      <a href="#patrimonio">Patrimonio QR</a>
+      <a href="#cuponera">Cuponera</a>
+      <a href="#sumarse" class="btn-nav">Sumar mi comercio</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">ESCAPADAS AL RÍO PARANÁ · A 200 KM DE CABA Y 90 KM DE ROSARIO</div>
+    <h1>Ramallo, naturaleza, playas y buena mesa</h1>
+    <p>Barrancas sobre el Paraná, islas, historia y descanso rural. Consultá directo por WhatsApp con cabañas, posadas y prestadores locales sin intermediarios.</p>
+    <div class="hero-search">
+      <input type="text" id="heroInput" placeholder="Buscá cabañas, parrillas, playas, El Paraíso o museos..." onkeyup="renderPlaces()">
+      <button onclick="document.getElementById('explorar').scrollIntoView()">Buscar</button>
+    </div>
+  </section>
+
+  <!-- Widgets rápidos -->
+  <div class="widgets-wrap">
+    <div class="widget-card">
+      <div class="widget-icon">🚗</div>
+      <div>
+        <div class="widget-label">Cómo llegar</div>
+        <div class="widget-val">Ruta Nac. 9 (Km 200)</div>
+        <div class="widget-sub">2 h desde Buenos Aires · 1 h desde Rosario</div>
+      </div>
+    </div>
+    <div class="widget-card">
+      <div class="widget-icon">🌊</div>
+      <div>
+        <div class="widget-label">Río Paraná y Playas</div>
+        <div class="widget-val">Altura ref: 2.53 m · Navegable</div>
+        <div class="widget-sub">Costanera, bajadas náuticas y pesca</div>
+      </div>
+    </div>
+    <div class="widget-card">
+      <div class="widget-icon">📅</div>
+      <div>
+        <div class="widget-label">Agenda Fin de Semana</div>
+        <div class="widget-val">Paseo Costero y Artesanos</div>
+        <div class="widget-sub">Feria ribereña, gastronomía y música</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Explorador de Prestadores -->
+    <div class="sec-head" id="explorar">
+      <div>
+        <h2>Dónde dormir, qué comer y qué hacer</h2>
+        <p>Contacto directo por WhatsApp con cada establecimiento, sin registros obligatorios.</p>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <div class="filters">
+        <button class="pill active" onclick="filterPlaces('all', this)">Todos</button>
+        <button class="pill" onclick="filterPlaces('Alojamiento', this)">Alojamiento</button>
+        <button class="pill" onclick="filterPlaces('Gastronomía', this)">Gastronomía</button>
+        <button class="pill" onclick="filterPlaces('Actividades', this)">Actividades y Río</button>
+      </div>
+      <select id="zoneSelect" class="zone-select" onchange="renderPlaces()">
+        <option value="all">Todas las zonas</option>
+        <option value="Costanera">Costanera</option>
+        <option value="El Paraíso">El Paraíso</option>
+        <option value="Ramallo Centro">Ramallo Centro</option>
+        <option value="Villa Ramallo">Villa Ramallo</option>
+      </select>
+    </div>
+
+    <div class="grid-3" id="placesGrid"></div>
+
+    <!-- Itinerarios y Rutas Temáticas -->
+    <div class="sec-head" id="rutas">
+      <div>
+        <h2>Organizá tu escapada · Rutas Temáticas</h2>
+        <p>Recorridos armados para aprovechar Ramallo en 1, 2 o 3 días.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="route-card">
+        <h4>⛵ Escapada de Río, Playa e Islas</h4>
+        <p>Caminata por el Paseo Viva el Río Leandro Mansilla, tarde de playa en Costanera, cruce en lancha a bancos de arena y pescado a la parrilla.</p>
+      </div>
+      <div class="route-card">
+        <h4>📚 Ruta Borges y Campo (El Paraíso)</h4>
+        <p>Recorrido por Estancia La Rivera, el histórico Apeadero El Paraíso, caminos rurales arbolados y almacenes de campo con picadas regionales.</p>
+      </div>
+      <div class="route-card">
+        <h4>🏛️ Ruta Histórica y Cultural</h4>
+        <p>Del Museo Municipal Hércules Rabagliati y la Plaza Bustos hasta el Paso del Tonelero, el Castillo de Rafael Obligado y El Galpón del Flaco.</p>
+      </div>
+      <div class="route-card">
+        <h4>🐟 Ruta Gourmet Ribereña</h4>
+        <p>Boga despinada, dorado a la parrilla, pastas caseras y paradores frente al canal principal del Paraná.</p>
+      </div>
+      <div class="route-card">
+        <h4>🍷 Ruta del Vino y Productos Locales</h4>
+        <p>Degustación en viñedos boutique del partido, miel de monte, dulces artesanales y quesos de campo.</p>
+      </div>
+      <div class="route-card">
+        <h4>🥐 Desayunos y Meriendas</h4>
+        <p>Cafeterías de especialidad, panaderías tradicionales y casas de té para disfrutar con vista a las barrancas.</p>
+      </div>
+    </div>
+
+    <!-- Sección Patrimonio con QR y Audio-guía integrada -->
+    <div class="sec-head" id="patrimonio">
+      <div>
+        <h2>Patrimonio de Ramallo con QR y Audio-Guía</h2>
+        <p>Seleccioná cualquiera de los 11 sitios históricos para leer su historia, ver datos curiosos o escuchar el relato.</p>
+      </div>
+    </div>
+
+    <section class="patrimonio-box">
+      <div class="patrimonio-top">
+        <div>
+          <span class="badge-cat" id="pTag">MUSEO SIGLO XX · FUNDADO EN 1975</span>
+          <h3 id="pTitle" style="font-size:1.5rem; color:var(--primary); margin-top:4px;">Museo Municipal Hércules Rabagliati</h3>
+          <p id="pCopete" style="color:var(--muted);">El museo que guarda la memoria arqueológica, colonial y ribereña del partido.</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.85rem; font-weight:700; color:var(--primary);" id="pZone">📍 Centro, Ramallo Centro</div>
+          <div style="font-size:0.82rem; color:var(--muted);" id="pHours">🕒 Mar a vie 9 a 13 h · Sáb y dom 15 a 19 h</div>
+        </div>
+      </div>
+
+      <div class="audio-bar">
+        <div>
+          <strong id="audioLabel" style="font-size:0.92rem;">🎧 Audio-guía en Español</strong>
+          <span style="font-size:0.82rem; color:var(--muted); display:block;">Disponible en Español, Inglés y Portugués</span>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="lang-btn active" onclick="setLang('es', this)">ES</button>
+          <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+          <button class="lang-btn" onclick="setLang('pt', this)">PT</button>
+          <button class="play-btn" id="speakBtn" onclick="toggleSpeech()">▶ Escuchar relato</button>
+        </div>
+      </div>
+
+      <p id="pHistory" style="font-size:0.96rem; margin-bottom:14px;">
+        El Museo Municipal lleva el nombre de Hércules Rabagliati, vecino y coleccionista que dedicó su vida a reunir piezas de la historia local. Sus salas recorren desde los primeros pueblos originarios de la ribera del Paraná hasta la vida del puerto y el ferrocarril en el siglo XX, destacando restos de alfarería indígena y objetos vinculados al combate de Vuelta de Obligado.
+      </p>
+
+      <div style="background:#fffbeb; border-left:4px solid var(--accent); padding:12px 14px; border-radius:8px; font-size:0.9rem;" id="pCurious">
+        <strong>💡 Dato curioso:</strong> Conserva una colección de fósiles hallados en las barrancas del Paraná.
+      </div>
+
+      <div class="sites-mini-grid" id="patrimonioGrid"></div>
+    </section>
+
+    <!-- Cuponera de Beneficios -->
+    <div class="sec-head" id="cuponera">
+      <div>
+        <h2>Cuponera de Beneficios</h2>
+        <p>Mencioná el código al consultar por WhatsApp con el prestador adherido.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="voucher-card">
+        <span class="voucher-tag">15% OFF · ESTADÍAS</span>
+        <h3>Escapada entre semana</h3>
+        <p>Descuento reservando 2 o más noches de domingo a jueves en cabañas y posadas adheridas.</p>
+        <button class="btn-sm btn-primary" onclick="copyCode('RAMALLO15')">Copiar código: RAMALLO15</button>
+      </div>
+      <div class="voucher-card">
+        <span class="voucher-tag">LATE CHECK-OUT · SIN CARGO</span>
+        <h3>Domingo hasta las 17 h</h3>
+        <p>Quedate a disfrutar la tarde del domingo sin costo extra (sujeto a disponibilidad informada).</p>
+        <button class="btn-sm btn-primary" onclick="copyCode('DOMINGORAMALLO')">Copiar código: DOMINGORAMALLO</button>
+      </div>
+      <div class="voucher-card">
+        <span class="voucher-tag">2x1 · MERIENDA RIBEREÑA</span>
+        <h3>Tarde frente al Paraná</h3>
+        <p>Válido de lunes a viernes por la tarde en paradores y confiterías adheridas de Costanera.</p>
+        <button class="btn-sm btn-primary" onclick="copyCode('MERIENDA2X1')">Copiar código: MERIENDA2X1</button>
+      </div>
+    </div>
+
+    <!-- CTA para sumar nuevos prestadores -->
+    <section class="cta-partner" id="sumarse">
+      <div>
+        <div style="font-size:0.78rem; font-weight:700; color:#fde68a; letter-spacing:0.6px; margin-bottom:6px;">PARA CABAÑAS, HOTELES, GASTRONOMÍA Y GUÍAS</div>
+        <h3>¿Tenés un alojamiento o comercio en Ramallo?</h3>
+        <p>Sumá tu ficha con fotos, ubicación, amenities y botón directo a tu WhatsApp para recibir consultas de turistas sin comisiones por reserva.</p>
+      </div>
+      <a href="https://wa.me/5493407441764?text=Hola!%20Quiero%20sumar%20mi%20establecimiento%20a%20ramayoturismo.com" target="_blank" class="btn-accent">Publicar mi establecimiento →</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Ramallo Turismo · ramayoturismo.com</strong><br>
+    Guía de alojamientos, gastronomía, escapadas, rutas y patrimonio del Partido de Ramallo, Buenos Aires.
+  </footer>
+
+  <!-- Asistente IA Flotante -->
+  <button class="chat-fab" onclick="toggleChat()">💬 Asistente Ramallo</button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">
+      <span>Asistente Ramallo</span>
+      <span style="cursor:pointer;" onclick="toggleChat()">✕</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg-bot">¡Hola! Consultame dónde dormir, dónde comer pescado de río, cómo llegar desde Buenos Aires o qué sitios históricos visitar.</div>
+    </div>
+    <div class="chat-foot">
+      <input type="text" id="chatInput" placeholder="Escribí tu consulta..." onkeypress="if(event.key==='Enter') sendChat()">
+      <button onclick="sendChat()">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. PRESTADORES Y LUGARES (Editá acá tus cabañas fundadoras y comercios)
+    const lugares = [
+      {
+        nombre: "Cabañas Destacadas — Costa del Paraná",
+        cat: "Alojamiento",
+        zona: "Costanera",
+        destacado: true,
+        disp: "Disponible este finde",
+        desc: "Cabañas amplias rodeadas de parque arbolado, piscina, parrilla individual y acceso rápido a las playas del río Paraná.",
+        amenities: "Piscina · Parrilla · Wi-Fi · Estacionamiento · Aire acondicionado",
+        wa: "5493407441764"
+      },
+      {
+        nombre: "Cabañas de Campo — El Paraíso",
+        cat: "Alojamiento",
+        zona: "El Paraíso",
+        destacado: true,
+        disp: "Disponible este finde",
+        desc: "Descanso rural de categoría entre arboledas centenarias, ideal para familias y escapadas de desconexión cerca del río.",
+        amenities: "Parque · Piscina · Parrilla · Desayuno seco · Pet Friendly",
+        wa: "5493407441764"
+      },
+      {
+        nombre: "Posada Los Ángelos",
+        cat: "Alojamiento",
+        zona: "Costanera",
+        destacado: false,
+        disp: "2 unidades libres",
+        desc: "Posada con entorno natural, jardín y cercanía inmediata al paseo costero y balnearios.",
+        amenities: "Jardín · Wi-Fi · Estacionamiento · Acepta mascotas chicas",
+        wa: "5493407674080"
+      },
+      {
+        nombre: "Hotel Costanera",
+        cat: "Alojamiento",
+        zona: "Costanera",
+        destacado: false,
+        disp: "Habitaciones disponibles",
+        desc: "Vista panorámica al río Paraná, desayuno incluido y ubicación estratégica frente a la Costanera.",
+        amenities: "Vista al río · Desayuno · Wi-Fi · Recepción 24 h",
+        wa: "5493407441764"
+      },
+      {
+        nombre: "Parrilla y Pescados del Paraná",
+        cat: "Gastronomía",
+        zona: "Costanera",
+        destacado: false,
+        disp: "Mediodía y noche",
+        desc: "Boga despinada y dorado a la parrilla, cortes tradicionales y terraza frente al río.",
+        amenities: "Vista al río · Mesas al aire libre · Opciones sin TACC",
+        wa: "5493407441764"
+      },
+      {
+        nombre: "Almacén de Campo El Paraíso",
+        cat: "Gastronomía",
+        zona: "El Paraíso",
+        destacado: false,
+        disp: "Sábados, domingos y feriados",
+        desc: "Picadas artesanales, empanadas criollas, pastas caseras y vinos regionales en esquina histórica.",
+        amenities: "Patio arbolado · Productos regionales · Reservas por WhatsApp",
+        wa: "5493407441764"
+      },
+      {
+        nombre: "Excursiones Náuticas y Pesca",
+        cat: "Actividades",
+        zona: "Costanera",
+        destacado: false,
+        disp: "Salidas con reserva",
+        desc: "Cruces a islas y bancos de arena, paseos en lancha por arroyos y jornadas guiadas de pesca deportiva.",
+        amenities: "Lancha habilitada · Equipos de seguridad · Guías locales",
+        wa: "5493407441764"
+      }
+    ];
+
+    // 2. LOS 11 SITIOS HISTÓRICOS DE PATRIMONIO
+    const sitios = [
+      { id: 1, nombre: "Museo Municipal Hércules Rabagliati", zona: "Ramallo Centro", tag: "MUSEO SIGLO XX · FUNDADO EN 1975", copete: "El museo que guarda la memoria arqueológica, colonial y ribereña del partido.", historia: "El Museo Municipal lleva el nombre de Hércules Rabagliati, vecino y coleccionista que dedicó su vida a reunir piezas de la historia local. Sus salas recorren desde los primeros pueblos originarios de la ribera del Paraná hasta la vida del puerto y el ferrocarril en el siglo XX.", curioso: "Conserva una colección de fósiles hallados en las barrancas del Paraná.", horarios: "Mar a vie 9 a 13 h · Sáb y dom 15 a 19 h" },
+      { id: 2, nombre: "Estancia La Rivera (Borges)", zona: "Zona Rural / Ribera", tag: "PATRIMONIO LITERARIO Y RURAL", copete: "Histórica estancia vinculada a la memoria literaria y rural de Ramallo.", historia: "Emblemático casco rural ligado a la historia agraria del partido y a las visitas de Jorge Luis Borges a la región, integrando paisaje pampeano y barrancas.", curioso: "Forma parte central de la Ruta Borges en el norte bonaerense.", horarios: "Visitas programadas" },
+      { id: 3, nombre: "Parroquia San Francisco Javier", zona: "Ramallo Centro", tag: "ARQUITECTURA RELIGIOSA · SIGLO XIX", copete: "Templo histórico frente a la plaza principal, eje de la vida comunitaria.", historia: "Ubicada frente a la Plaza José María Bustos, acompaña el crecimiento institucional y social de Ramallo desde sus orígenes.", curioso: "Sus campanas marcaron históricamente las celebraciones patronales del pueblo.", horarios: "Abierto en horario de culto" },
+      { id: 4, nombre: "Paseo Viva el Río Leandro Mansilla", zona: "Costanera", tag: "PAISAJE NATURAL Y RIBEREÑO", copete: "Balcón natural sobre las barrancas y la ribera del río Paraná.", historia: "Corredor costero diseñado para disfrutar las barrancas, las playas y la actividad náutica sobre el canal principal del Paraná.", curioso: "Desde sus miradores pasan a corta distancia los buques de ultramar.", horarios: "Acceso libre 24 h" },
+      { id: 5, nombre: "Apeadero El Paraíso", zona: "El Paraíso", tag: "PATRIMONIO FERROVIARIO", copete: "Posta ferroviaria y entorno rural tradicional de El Paraíso.", historia: "Testimonio de la expansión del ferrocarril y la producción agropecuaria que dio origen a los pueblos del interior del partido.", curioso: "Punto de partida habitual para circuitos de cicloturismo y gastronomía rural.", horarios: "Acceso libre exterior" },
+      { id: 6, nombre: "Castillo de Rafael Obligado", zona: "Costa del Paraná", tag: "ARQUITECTURA NEOGÓTICA", copete: "Emblemática construcción vinculada al poeta nacional Rafael Obligado.", historia: "Construido a fines del siglo XIX sobre las barrancas del Paraná, inspirado en los castillos europeos de estilo neogótico.", curioso: "Su silueta con torres sobre la barranca dio origen a numerosas leyendas locales.", horarios: "Consultar visitas guiadas" },
+      { id: 7, nombre: "Paso del Tonelero", zona: "Ribera del Paraná", tag: "SITIO HISTÓRICO NACIONAL", copete: "Escenario ribereño de combates navales en defensa de la soberanía.", historia: "Paso estratégico sobre el Paraná donde las baterías costeras enfrentaron a flotas extranjeras a mediados del siglo XIX.", curioso: "La altura de sus barrancas permitía dominar visualmente el paso estrecho del río.", horarios: "Acceso libre" },
+      { id: 8, nombre: "Monumento al Flaco Traverso", zona: "Ramallo", tag: "PATRIMONIO DEPORTIVO", copete: "Homenaje al múltiple campeón del automovilismo Juan María Traverso.", historia: "Espacio dedicado a celebrar la trayectoria del máximo ídolo deportivo de Ramallo y leyenda del automovilismo argentino.", curioso: "Traverso obtuvo 16 campeonatos nacionales en las principales categorías.", horarios: "Acceso libre 24 h" },
+      { id: 9, nombre: "Plaza José María Bustos", zona: "Ramallo Centro", tag: "ESPACIO FUNDACIONAL", copete: "Plaza principal rodeada de edificios históricos e institucionales.", historia: "Corazón cívico de Ramallo Centro, trazado junto con el diseño fundacional de la ciudad.", curioso: "Conserva el diseño simétrico clásico de las plazas fundacionales bonaerenses.", horarios: "Acceso libre 24 h" },
+      { id: 10, nombre: "Capilla Sagrado Corazón de Jesús", zona: "Partido de Ramallo", tag: "PATRIMONIO ARQUITECTÓNICO", copete: "Templo de valor histórico y espiritual para las familias de la zona.", historia: "Construcción religiosa tradicional que refleja el aporte de los primeros pobladores e inmigrantes del partido.", curioso: "Es sede de celebraciones comunitarias tradicionales cada año.", horarios: "Horarios de misa" },
+      { id: 11, nombre: "El Galpón del Flaco", zona: "Ramallo", tag: "MUSEO AUTOMOVILÍSTICO", copete: "Espacio dedicado a los autos históricos, trofeos y recuerdos de Traverso.", historia: "Reúne vehículos originales con los que compitió Juan María Traverso, cascos, buzos antiflama y trofeos históricos.", curioso: "Conserva piezas mecánicas originales restauradas en su propio taller de Ramallo.", horarios: "Consultar apertura" }
+    ];
+
+    let currentCat = 'all';
+    let currentSite = sitios[0];
+    let currentLang = 'es';
+
+    function renderPlaces() {
+      const q = document.getElementById('heroInput').value.toLowerCase();
+      const z = document.getElementById('zoneSelect').value;
+      const grid = document.getElementById('placesGrid');
+      const filtered = lugares.filter(l => {
+        const matchCat = currentCat === 'all' || l.cat === currentCat;
+        const matchZone = z === 'all' || l.zona === z;
+        const matchQ = l.nombre.toLowerCase().includes(q) || l.desc.toLowerCase().includes(q) || l.zona.toLowerCase().includes(q) || l.amenities.toLowerCase().includes(q);
+        return matchCat && matchZone && matchQ;
+      });
+      grid.innerHTML = filtered.map(l => `
+        <article class="card ${l.destacado ? 'featured-card' : ''}">
+          <div>
+            <div class="badges-row">
+              ${l.destacado ? '<span class="badge-star">★ DESTACADO</span>' : ''}
+              <span class="badge-cat">${l.cat}</span>
+              <span class="badge-avail">${l.disp}</span>
+            </div>
+            <h3>${l.nombre}</h3>
+            <div class="card-meta">📍 Zona: <strong>${l.zona}</strong></div>
+            <p>${l.desc}</p>
+            <div class="amenities">✓ ${l.amenities}</div>
+          </div>
+          <div class="card-actions">
+            <a href="https://wa.me/${l.wa}?text=Hola!%20Los%20vi%20en%20ramayoturismo.com%20y%20quiero%20consultar%20disponibilidad%20en%20${encodeURIComponent(l.nombre)}" target="_blank" class="btn-sm btn-primary">Consultar por WhatsApp</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterPlaces(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderPlaces();
+    }
+
+    function renderPatrimonioList() {
+      const pGrid = document.getElementById('patrimonioGrid');
+      pGrid.innerHTML = sitios.map(s => `
+        <div class="site-pill-card ${s.id === currentSite.id ? 'selected' : ''}" onclick="selectSite(${s.id})">
+          <strong>${s.id}. ${s.nombre}</strong>
+          <span>${s.zona}</span>
+        </div>
+      `).join('');
+    }
+
+    function selectSite(id) {
+      const s = sitios.find(item => item.id === id);
+      if (!s) return;
+      currentSite = s;
+      window.speechSynthesis.cancel();
+      document.getElementById('speakBtn').textContent = '▶ Escuchar relato';
+      document.getElementById('pTag').textContent = s.tag;
+      document.getElementById('pTitle').textContent = s.nombre;
+      document.getElementById('pCopete').textContent = s.copete;
+      document.getElementById('pHistory').textContent = s.historia;
+      document.getElementById('pCurious').innerHTML = `<strong>💡 Dato curioso:</strong> ${s.curioso}`;
+      document.getElementById('pZone').textContent = '📍 ' + s.zona;
+      document.getElementById('pHours').textContent = '🕒 ' + s.horarios;
+      renderPatrimonioList();
+    }
+
+    function setLang(lang, btn) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const labels = { es: '🎧 Audio-guía en Español', en: '🎧 Audio Guide in English', pt: '🎧 Áudio-guia em Português' };
+      document.getElementById('audioLabel').textContent = labels[lang];
+      window.speechSynthesis.cancel();
+      document.getElementById('speakBtn').textContent = '▶ Escuchar relato';
+    }
+
+    function toggleSpeech() {
+      const btn = document.getElementById('speakBtn');
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        btn.textContent = '▶ Escuchar relato';
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(`${currentSite.nombre}. ${currentSite.copete}. ${currentSite.historia}`);
+      utter.lang = currentLang === 'en' ? 'en-US' : currentLang === 'pt' ? 'pt-BR' : 'es-AR';
+      utter.onend = () => { btn.textContent = '▶ Escuchar relato'; };
+      btn.textContent = '⏹ Detener audio';
+      window.speechSynthesis.speak(utter);
+    }
+
+    function copyCode(code) {
+      if (navigator.clipboard) navigator.clipboard.writeText(code);
+      alert('Código copiado: ' + code + '\nPresentalo o mencionalo al escribir por WhatsApp al prestador.');
+    }
+
+    function toggleChat() {
+      const box = document.getElementById('chatBox');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function sendChat() {
+      const inp = document.getElementById('chatInput');
+      const body = document.getElementById('chatBody');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      body.innerHTML += `<div class="msg-user">${txt}</div>`;
+      inp.value = '';
+      const q = txt.toLowerCase();
+      let reply = "Podés filtrar alojamientos, gastronomía y actividades arriba, o explorar los 11 sitios históricos con audio-guía.";
+      if (q.includes('dormir') || q.includes('cabaña') || q.includes('hotel') || q.includes('posada')) {
+        reply = "Tenés cabañas destacadas en Costanera y El Paraíso, además de Posada Los Ángelos y Hotel Costanera, todas con WhatsApp directo.";
+      } else if (q.includes('llegar') || q.includes('ruta') || q.includes('distancia')) {
+        reply = "Ramallo está sobre Ruta Nacional 9 (Km 200): a unas 2 horas desde Buenos Aires y 1 hora desde Rosario.";
+      } else if (q.includes('comer') || q.includes('pescado') || q.includes('parrilla')) {
+        reply = "Sobre la Costanera encontrás parrillas especializadas en boga y dorado al río, y en El Paraíso almacenes de campo tradicionales.";
+      } else if (q.includes('patrimonio') || q.includes('museo') || q.includes('historia')) {
+        reply = "En la sección Patrimonio QR podés recorrer los 11 sitios históricos (Museo Rabagliati, Estancia La Rivera, Paso del Tonelero, El Galpón del Flaco y más).";
+      }
+      setTimeout(() => {
+        body.innerHTML += `<div class="msg-bot">${reply}</div>`;
+        body.scrollTop = body.scrollHeight;
+      }, 250);
+    }
+
+    renderPlaces();
+    renderPatrimonioList();
+  </script>
+</body>
+</html>
