@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ramallo Turismo — Es Bienestar · Naturaleza, Río e Historia en el Paraná</title>
-  <meta name="description" content="Guía turística de Ramallo: cabañas, posadas, gastronomía ribereña, rutas temáticas, patrimonio con QR, info del río Paraná, cuponera de beneficios y comunidad Ramallo en Bienestar.">
+  <meta name="description" content="Guía turística de Ramallo: cabañas, posadas, gastronomía ribereña, rutas temáticas, patrimonio con QR, info del río Paraná, cuponera de beneficios y comunidad Ramallo es Bienestar.">
   <meta property="og:title" content="Ramallo Turismo — Es Bienestar">
-  <meta property="og:description" content="Naturaleza, playas del Paraná, cabañas, gastronomía y la comunidad Ramallo en Bienestar.">
+  <meta property="og:description" content="Naturaleza, playas del Paraná, cabañas, gastronomía y la comunidad Ramallo es Bienestar en Instagram (@ramalloesbienestar).">
   <meta property="og:image" content="assets/logo-ramallo-bienestar.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -546,61 +546,79 @@
     }
     .btn-social-secondary:hover { border-color: var(--primary); background: #f8fafc; }
 
-    /* Social Channels Grid */
+    /* Instagram Featured Channel Banner */
     .social-channels-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      grid-template-columns: 1fr;
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .channel-card {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px 22px;
       text-decoration: none;
       color: var(--text);
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 16px;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .channel-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: 0 10px 24px rgba(15, 76, 92, 0.09);
       border-color: var(--brand-teal);
     }
-    .channel-top {
+    .channel-main {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
+      flex: 1;
+      min-width: 240px;
     }
     .channel-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .channel-icon svg { width: 21px; height: 21px; display: block; }
+    .channel-icon svg { width: 24px; height: 24px; display: block; }
     .icon-ig { background: #fdf2f8; color: #be185d; }
-    .icon-tt { background: #f1f5f9; color: #0f172a; }
-    .icon-yt { background: #fef2f2; color: #dc2626; }
-    .icon-fb { background: #eff6ff; color: #1d4ed8; }
-    .channel-arrow {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--muted);
-      transition: transform 0.2s, color 0.2s;
+    .channel-name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3px;
     }
-    .channel-card:hover .channel-arrow { transform: translate(2px, -2px); color: var(--primary); }
-    .channel-name { font-weight: 800; font-size: 1rem; color: var(--primary-dark); }
-    .channel-handle { font-size: 0.82rem; font-weight: 700; color: var(--brand-teal); margin-top: 1px; }
-    .channel-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    .channel-name { font-weight: 800; font-size: 1.02rem; color: var(--primary-dark); }
+    .channel-handle { font-size: 0.88rem; font-weight: 700; color: var(--brand-teal); }
+    .channel-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+    .channel-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-cream);
+      color: var(--primary-dark);
+      border: 1px solid #dfd6c3;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .channel-card:hover .channel-cta-pill {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
 
     /* Reels & Editorial Pillars Strip */
     .reels-subhead {
@@ -828,7 +846,7 @@
     <nav aria-label="Navegación principal">
       <a href="#explorar">Alojamiento y Gastronomía</a>
       <a href="#rutas">Itinerarios y Rutas</a>
-      <a href="#redes" class="nav-bienestar">Ramallo en Bienestar</a>
+      <a href="#redes" class="nav-bienestar">Ramallo es Bienestar</a>
       <a href="#patrimonio">Patrimonio QR</a>
       <a href="#cuponera">Cuponera</a>
       <a href="#sumarse" class="btn-nav">Sumar mi comercio</a>
@@ -936,7 +954,7 @@
       </div>
     </div>
 
-    <!-- Segmento de Redes Sociales: Ramallo en Bienestar -->
+    <!-- Segmento de Redes Sociales: Ramallo es Bienestar -->
     <section class="social-bienestar" id="redes" aria-labelledby="redesTitle">
       <div class="social-ribbon" aria-hidden="true"></div>
       <div class="social-inner">
@@ -946,18 +964,18 @@
               <img src="assets/logo-ramallo-bienestar.png" alt="Logo oficial Ramallo Turismo — Es Bienestar · ramalloturismo.com">
             </div>
             <div class="social-brand-copy">
-              <div class="social-kicker">Comunidad &amp; Redes Sociales</div>
-              <h2 id="redesTitle">Ramallo en Bienestar</h2>
+              <div class="social-kicker">Instagram Oficial</div>
+              <h2 id="redesTitle">Ramallo es Bienestar</h2>
               <p>Viví el ritmo del Paraná todos los días: Reels de playas y barrancas, escapadas de descanso, sabores ribereños y agenda en vivo del Partido de Ramallo.</p>
             </div>
           </div>
           <div class="social-cta-group">
             <div class="social-handle-chip">
               <img src="assets/isotipo-ramallo-bienestar.png" alt="" aria-hidden="true">
-              <span id="socialMainHandle">@ramalloenbienestar</span>
+              <span id="socialMainHandle">@ramalloesbienestar</span>
             </div>
             <div class="social-cta-buttons">
-              <a id="socialPrimaryBtn" href="https://www.instagram.com/ramalloenbienestar/" target="_blank" rel="noopener noreferrer" class="btn-social-primary">
+              <a id="socialPrimaryBtn" href="https://www.instagram.com/ramalloesbienestar/" target="_blank" rel="noopener noreferrer" class="btn-social-primary">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                 Seguir en Instagram
               </a>
@@ -971,21 +989,21 @@
         <div class="social-channels-grid" id="socialChannelsGrid"></div>
 
         <div class="reels-subhead">
-          <h3>Reels y contenidos de Ramallo en Bienestar</h3>
-          <span>Explorá nuestras series en video vertical y guías rápidas</span>
+          <h3>Reels y contenidos de Ramallo es Bienestar</h3>
+          <span>Explorá nuestras series en Instagram</span>
         </div>
 
         <div class="reels-grid" id="reelsGrid"></div>
 
         <div class="ugc-bar">
           <div class="ugc-text">
-            <strong>¿Estuviste en Ramallo?</strong> Etiquetanos en tus fotos e historias para sumarte a la comunidad. Tocá para copiar un hashtag:
+            <strong>¿Estuviste en Ramallo?</strong> Etiquetanos en <strong>@ramalloesbienestar</strong> en tus fotos e historias. Tocá para copiar un hashtag:
           </div>
           <div class="hashtag-list">
-            <button type="button" class="hashtag-btn" onclick="copyHashtag('#RamalloEnBienestar')">#RamalloEnBienestar</button>
             <button type="button" class="hashtag-btn" onclick="copyHashtag('#RamalloEsBienestar')">#RamalloEsBienestar</button>
             <button type="button" class="hashtag-btn" onclick="copyHashtag('#RamalloTurismo')">#RamalloTurismo</button>
             <button type="button" class="hashtag-btn" onclick="copyHashtag('#EscapadaAlParana')">#EscapadaAlParana</button>
+            <button type="button" class="hashtag-btn" onclick="copyHashtag('#CostaneraRamallo')">#CostaneraRamallo</button>
           </div>
         </div>
       </div>
@@ -1084,12 +1102,12 @@
       </div>
       <div>
         <strong>Ramallo Turismo · Es Bienestar · ramalloturismo.com</strong><br>
-        Guía de alojamientos, gastronomía, escapadas, rutas, patrimonio y comunidad <strong>Ramallo en Bienestar</strong> del Partido de Ramallo, Buenos Aires.
+        Guía de alojamientos, gastronomía, escapadas, rutas, patrimonio y comunidad <strong>Ramallo es Bienestar</strong> (<a href="https://www.instagram.com/ramalloesbienestar/" target="_blank" rel="noopener noreferrer" style="color:#fde68a; text-decoration:none; font-weight:700;">@ramalloesbienestar</a>).
       </div>
       <div class="footer-links" id="footerSocialLinks">
         <a href="#explorar">Alojamiento y Gastronomía</a>
         <a href="#rutas">Rutas Temáticas</a>
-        <a href="#redes">Ramallo en Bienestar</a>
+        <a href="#redes">Ramallo es Bienestar</a>
         <a href="#patrimonio">Patrimonio QR</a>
         <a href="#cuponera">Cuponera</a>
       </div>
@@ -1106,7 +1124,7 @@
       <span style="cursor:pointer;" onclick="toggleChat()">✕</span>
     </div>
     <div class="chat-body" id="chatBody">
-      <div class="msg-bot">¡Hola! Consultame dónde dormir, dónde comer pescado de río, cómo llegar desde Buenos Aires, qué sitios históricos visitar o seguinos en Ramallo en Bienestar.</div>
+      <div class="msg-bot">¡Hola! Consultame dónde dormir, dónde comer pescado de río, cómo llegar desde Buenos Aires, qué sitios históricos visitar o seguinos en Instagram (@ramalloesbienestar).</div>
     </div>
     <div class="chat-foot">
       <input type="text" id="chatInput" placeholder="Escribí tu consulta..." onkeypress="if(event.key==='Enter') sendChat()">
@@ -1115,46 +1133,20 @@
   </div>
 
   <script>
-    // 0. REDES SOCIALES — RAMALLO EN BIENESTAR (Editá acá los enlaces o usuarios oficiales en un solo lugar)
+    // 0. REDES SOCIALES — RAMALLO ES BIENESTAR (Instagram oficial)
     const SOCIAL_CONFIG = {
-      mainHandle: "@ramalloenbienestar",
-      mainInstagramUrl: "https://www.instagram.com/ramalloenbienestar/",
+      mainHandle: "@ramalloesbienestar",
+      mainInstagramUrl: "https://www.instagram.com/ramalloesbienestar/",
       channels: [
         {
           id: "instagram",
-          nombre: "Instagram",
-          handle: "@ramalloenbienestar",
-          url: "https://www.instagram.com/ramalloenbienestar/",
-          desc: "Reels de playas, atardeceres en las barrancas, historias diarias y recomendaciones de escapada.",
+          nombre: "Instagram Oficial",
+          handle: "@ramalloesbienestar",
+          url: "https://www.instagram.com/ramalloesbienestar/",
+          desc: "Reels de playas doradas, atardeceres en las barrancas, historias diarias, gastronomía local y agenda de fin de semana en Ramallo.",
+          cta: "Abrir Instagram",
           iconClass: "icon-ig",
           svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>'
-        },
-        {
-          id: "tiktok",
-          nombre: "TikTok",
-          handle: "@ramalloenbienestar",
-          url: "https://www.tiktok.com/@ramalloenbienestar",
-          desc: "Videos cortos 9:16 con recorridos por la Costanera, El Paraíso, gastronomía y tips para tu viaje.",
-          iconClass: "icon-tt",
-          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>'
-        },
-        {
-          id: "youtube",
-          nombre: "YouTube",
-          handle: "@ramalloenbienestar",
-          url: "https://www.youtube.com/@ramalloenbienestar",
-          desc: "Recorridos completos, videos de la costa del Paraná y especiales de Ramallo en Bienestar.",
-          iconClass: "icon-yt",
-          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>'
-        },
-        {
-          id: "facebook",
-          nombre: "Facebook",
-          handle: "@ramalloenbienestar",
-          url: "https://www.facebook.com/ramalloenbienestar/",
-          desc: "Agenda cultural de fin de semana, ferias de artesanos, novedades y comunidad viajera.",
-          iconClass: "icon-fb",
-          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>'
         }
       ],
       reels: [
@@ -1164,7 +1156,7 @@
           desc: "Paseo Viva el Río, bancos de arena e islas para disfrutar el agua a solo 2 horas de CABA.",
           cta: "Ver en Instagram",
           tone: "tone-rio",
-          url: "https://www.instagram.com/ramalloenbienestar/reels/"
+          url: "https://www.instagram.com/ramalloesbienestar/reels/"
         },
         {
           tag: "REEL · NATURALEZA",
@@ -1172,7 +1164,7 @@
           desc: "Cabañas rodeadas de parque, atardeceres silenciosos y escapadas de bienestar todo el año.",
           cta: "Ver en Instagram",
           tone: "tone-verde",
-          url: "https://www.instagram.com/ramalloenbienestar/reels/"
+          url: "https://www.instagram.com/ramalloesbienestar/reels/"
         },
         {
           tag: "REEL · GASTRONOMÍA",
@@ -1180,15 +1172,15 @@
           desc: "Boga despinada a la parrilla frente al canal principal y almacenes históricos de El Paraíso.",
           cta: "Ver en Instagram",
           tone: "tone-sol",
-          url: "https://www.instagram.com/ramalloenbienestar/reels/"
+          url: "https://www.instagram.com/ramalloesbienestar/reels/"
         },
         {
           tag: "REEL · PATRIMONIO",
           titulo: "Historia, cultura y agenda",
           desc: "De la Ruta Borges y el Paso del Tonelero a las ferias costeras y música del fin de semana.",
-          cta: "Ver en YouTube",
+          cta: "Ver en Instagram",
           tone: "tone-cultura",
-          url: "https://www.youtube.com/@ramalloenbienestar"
+          url: "https://www.instagram.com/ramalloesbienestar/reels/"
         }
       ]
     };
@@ -1301,18 +1293,18 @@
 
       const chGrid = document.getElementById('socialChannelsGrid');
       chGrid.innerHTML = SOCIAL_CONFIG.channels.map(c => `
-        <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="channel-card" aria-label="Abrir ${c.nombre} de Ramallo en Bienestar (${c.handle})">
-          <div>
-            <div class="channel-top">
-              <div class="channel-icon ${c.iconClass}" aria-hidden="true">${c.svg}</div>
-              <span class="channel-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div style="margin-top:12px;">
-              <div class="channel-name">${c.nombre}</div>
-              <div class="channel-handle">${c.handle}</div>
+        <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="channel-card" aria-label="Abrir ${c.nombre} de Ramallo es Bienestar (${c.handle})">
+          <div class="channel-main">
+            <div class="channel-icon ${c.iconClass}" aria-hidden="true">${c.svg}</div>
+            <div>
+              <div class="channel-name-row">
+                <span class="channel-name">${c.nombre}</span>
+                <span class="channel-handle">${c.handle}</span>
+              </div>
+              <p class="channel-desc">${c.desc}</p>
             </div>
           </div>
-          <p class="channel-desc">${c.desc}</p>
+          <span class="channel-cta-pill">${c.cta || 'Abrir perfil'} <span aria-hidden="true">↗</span></span>
         </a>
       `).join('');
 
@@ -1339,13 +1331,13 @@
 
     function copyHashtag(tag) {
       if (navigator.clipboard) navigator.clipboard.writeText(tag).catch(() => {});
-      showToast('Hashtag copiado: ' + tag + ' · ¡Etiquetanos en tu escapada!');
+      showToast('Hashtag copiado: ' + tag + ' · ¡Etiquetanos en @ramalloesbienestar!');
     }
 
     function shareRamallo() {
       const shareData = {
         title: 'Ramallo Turismo — Es Bienestar',
-        text: 'Descubrí playas del Paraná, cabañas, gastronomía y la comunidad Ramallo en Bienestar.',
+        text: 'Descubrí playas del Paraná, cabañas, gastronomía y el Instagram oficial @ramalloesbienestar.',
         url: window.location.href
       };
       if (navigator.share) {
@@ -1464,7 +1456,7 @@
       body.appendChild(userMsg);
       inp.value = '';
       const q = txt.toLowerCase();
-      let reply = "Podés filtrar alojamientos, gastronomía y actividades arriba, explorar los 11 sitios históricos o seguir nuestras redes en Ramallo en Bienestar.";
+      let reply = "Podés filtrar alojamientos, gastronomía y actividades arriba, explorar los 11 sitios históricos o seguirnos en Instagram (@ramalloesbienestar).";
       if (q.includes('dormir') || q.includes('cabaña') || q.includes('hotel') || q.includes('posada')) {
         reply = "Tenés cabañas destacadas en Costanera y El Paraíso, además de Posada Los Ángelos y Hotel Costanera, todas con WhatsApp directo.";
       } else if (q.includes('llegar') || q.includes('ruta') || q.includes('distancia')) {
@@ -1473,8 +1465,8 @@
         reply = "Sobre la Costanera encontrás parrillas especializadas en boga y dorado al río, y en El Paraíso almacenes de campo tradicionales.";
       } else if (q.includes('patrimonio') || q.includes('museo') || q.includes('historia')) {
         reply = "En la sección Patrimonio QR podés recorrer los 11 sitios históricos (Museo Rabagliati, Estancia La Rivera, Paso del Tonelero, El Galpón del Flaco y más).";
-      } else if (q.includes('redes') || q.includes('instagram') || q.includes('tiktok') || q.includes('youtube') || q.includes('bienestar') || q.includes('reel')) {
-        reply = "En la sección Ramallo en Bienestar tenés acceso directo a nuestro Instagram, TikTok, YouTube y Facebook con Reels de playas, gastronomía y agenda en vivo.";
+      } else if (q.includes('redes') || q.includes('instagram') || q.includes('bienestar') || q.includes('reel')) {
+        reply = "En la sección Ramallo es Bienestar tenés acceso directo a nuestro Instagram oficial @ramalloesbienestar con Reels de playas, gastronomía y agenda en vivo.";
       }
       setTimeout(() => {
         const botMsg = document.createElement('div');
