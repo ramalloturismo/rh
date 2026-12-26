@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ramallo Turismo — Naturaleza, Río e historia en el Paraná</title>
-  <meta name="description" content="Guía turística de Ramallo: cabañas, posadas, gastronomía ribereña, rutas temáticas, patrimonio con QR, info del río Paraná y cuponera de beneficios.">
+  <title>Ramallo Turismo — Es Bienestar · Naturaleza, Río e Historia en el Paraná</title>
+  <meta name="description" content="Guía turística de Ramallo: cabañas, posadas, gastronomía ribereña, rutas temáticas, patrimonio con QR, info del río Paraná, cuponera de beneficios y comunidad Ramallo en Bienestar.">
+  <meta property="og:title" content="Ramallo Turismo — Es Bienestar">
+  <meta property="og:description" content="Naturaleza, playas del Paraná, cabañas, gastronomía y la comunidad Ramallo en Bienestar.">
+  <meta property="og:image" content="assets/logo-ramallo-bienestar.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #0f4c5c;
       --primary-dark: #09323d;
+      --brand-teal: #118ba6;
+      --brand-green: #69a030;
+      --brand-cream: #f6f1e7;
+      --brand-gold: #fbbf24;
       --accent: #d97706;
       --accent-hover: #b45309;
       --accent-light: #fef3c7;
@@ -23,14 +34,16 @@
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    h1, h2, h3, h4, .brand-font { font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.015em; }
     html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; }
 
     /* Navbar */
     header {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 10px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -38,14 +51,18 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--primary); font-size: 1.2rem; text-decoration: none; }
-    .brand span { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; letter-spacing: 0.5px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .brand-logo { height: 46px; width: auto; display: block; object-fit: contain; transition: transform 0.2s ease; }
+    .brand:hover .brand-logo { transform: scale(1.02); }
     nav { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-    nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.88rem; transition: color 0.2s; }
     nav a:hover { color: var(--primary); }
-    .btn-nav { background: var(--primary); color: #fff !important; padding: 7px 14px; border-radius: 8px; }
+    .nav-bienestar { color: var(--primary); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .nav-bienestar::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-green); display: inline-block; }
+    .btn-nav { background: var(--primary); color: #fff !important; padding: 8px 14px; border-radius: 9px; transition: background 0.2s; }
+    .btn-nav:hover { background: var(--primary-dark); }
 
     /* Hero */
     .hero {
@@ -399,22 +416,419 @@
     .chat-foot input { flex: 1; border: none; padding: 10px; outline: none; font-size: 0.88rem; }
     .chat-foot button { background: var(--accent); color: #fff; border: none; padding: 0 14px; font-weight: 700; cursor: pointer; }
 
+    /* Ramallo en Bienestar — Redes Sociales */
+    .social-bienestar {
+      position: relative;
+      margin-top: 52px;
+      background: linear-gradient(180deg, var(--brand-cream) 0%, #ffffff 55%);
+      border: 1px solid #e7dfd0;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(15, 76, 92, 0.07);
+    }
+    .social-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, var(--brand-green) 0%, var(--brand-green) 33%, var(--primary) 33%, var(--brand-teal) 66%, var(--accent) 66%, var(--brand-gold) 100%);
+    }
+    .social-inner {
+      padding: 34px 30px 30px;
+    }
+    .social-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid #e7dfd0;
+      margin-bottom: 26px;
+    }
+    .social-brand-block {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+    .social-logo-frame {
+      background: #ffffff;
+      border: 1px solid #e5dfd3;
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 6px 18px rgba(15, 76, 92, 0.06);
+      flex-shrink: 0;
+    }
+    .social-logo-frame img {
+      height: 54px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .social-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-green);
+      margin-bottom: 4px;
+    }
+    .social-brand-copy h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      color: var(--primary-dark);
+      line-height: 1.18;
+      margin-bottom: 6px;
+    }
+    .social-brand-copy p {
+      font-size: 0.92rem;
+      color: #475569;
+      max-width: 480px;
+    }
+    .social-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .social-handle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #ffffff;
+      border: 1px solid #d9d2c3;
+      padding: 6px 14px 6px 7px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .social-handle-chip img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: var(--brand-cream);
+      padding: 2px;
+    }
+    .social-cta-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-social-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-social-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-social-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-social-secondary:hover { border-color: var(--primary); background: #f8fafc; }
+
+    /* Social Channels Grid */
+    .social-channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .channel-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .channel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 76, 92, 0.09);
+      border-color: var(--brand-teal);
+    }
+    .channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .channel-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .channel-icon svg { width: 21px; height: 21px; display: block; }
+    .icon-ig { background: #fdf2f8; color: #be185d; }
+    .icon-tt { background: #f1f5f9; color: #0f172a; }
+    .icon-yt { background: #fef2f2; color: #dc2626; }
+    .icon-fb { background: #eff6ff; color: #1d4ed8; }
+    .channel-arrow {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: transform 0.2s, color 0.2s;
+    }
+    .channel-card:hover .channel-arrow { transform: translate(2px, -2px); color: var(--primary); }
+    .channel-name { font-weight: 800; font-size: 1rem; color: var(--primary-dark); }
+    .channel-handle { font-size: 0.82rem; font-weight: 700; color: var(--brand-teal); margin-top: 1px; }
+    .channel-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+    /* Reels & Editorial Pillars Strip */
+    .reels-subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .reels-subhead h3 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .reels-subhead span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .reel-card {
+      position: relative;
+      border-radius: 14px;
+      padding: 20px 18px 18px;
+      min-height: 186px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #ffffff;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .reel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(9, 50, 61, 0.22);
+    }
+    .reel-card.tone-rio { background: linear-gradient(145deg, #09323d 0%, #0f5f78 65%, #118ba6 100%); }
+    .reel-card.tone-verde { background: linear-gradient(145deg, #244a1c 0%, #4b7d26 65%, #69a030 100%); }
+    .reel-card.tone-sol { background: linear-gradient(145deg, #7c2d12 0%, #b45309 62%, #d97706 100%); }
+    .reel-card.tone-cultura { background: linear-gradient(145deg, #0f293a 0%, #1e4b63 65%, #2c6a82 100%); }
+    .reel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .reel-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 9px;
+      border-radius: 99px;
+      color: #fef3c7;
+    }
+    .reel-play {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .reel-card h4 { font-size: 1.04rem; line-height: 1.25; margin: 14px 0 6px; color: #ffffff; }
+    .reel-card p { font-size: 0.83rem; color: rgba(255, 255, 255, 0.88); line-height: 1.45; }
+    .reel-foot {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Hashtags & UGC Bar */
+    .ugc-bar {
+      background: var(--brand-cream);
+      border: 1px solid #e4dccb;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .ugc-text {
+      font-size: 0.86rem;
+      color: var(--primary-dark);
+    }
+    .ugc-text strong { font-weight: 800; }
+    .hashtag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hashtag-btn {
+      background: #ffffff;
+      border: 1px solid #d7cebc;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .hashtag-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 99px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 300;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
     footer {
       background: var(--primary-dark);
       color: #cbd5e1;
       text-align: center;
-      padding: 32px 20px;
+      padding: 40px 20px 88px;
       font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-logo-badge {
+      background: #ffffff;
+      padding: 10px 18px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+    .footer-logo-badge img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+    .footer-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--brand-gold); }
+
+    @media (max-width: 960px) {
+      .social-header { grid-template-columns: 1fr; }
+      .social-cta-group { align-items: flex-start; }
+    }
+
+    @media (max-width: 720px) {
+      header { padding: 10px 14px; gap: 8px; }
+      .brand-logo { height: 34px; }
+      nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 12px;
+        padding-bottom: 2px;
+      }
+      nav::-webkit-scrollbar { display: none; }
+      nav a { font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
+      .btn-nav { padding: 6px 12px; }
+      .social-inner { padding: 24px 18px 22px; }
+      .social-brand-block { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .social-cta-group { align-items: flex-start; width: 100%; }
+      .social-logo-frame img { height: 48px; }
+      .hero-search { flex-direction: column; }
+      .hero-search button { width: 100%; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <a href="#" class="brand">RAMALLO TURISMO <span>RAMALLOTURISMO.COM</span></a>
-    <nav>
+    <a href="#" class="brand" aria-label="Ramallo Turismo — Es Bienestar · Inicio">
+      <img src="assets/logo-ramallo-bienestar.png" alt="Ramallo Turismo — Es Bienestar · ramalloturismo.com" class="brand-logo">
+    </a>
+    <nav aria-label="Navegación principal">
       <a href="#explorar">Alojamiento y Gastronomía</a>
       <a href="#rutas">Itinerarios y Rutas</a>
+      <a href="#redes" class="nav-bienestar">Ramallo en Bienestar</a>
       <a href="#patrimonio">Patrimonio QR</a>
       <a href="#cuponera">Cuponera</a>
       <a href="#sumarse" class="btn-nav">Sumar mi comercio</a>
@@ -522,6 +936,61 @@
       </div>
     </div>
 
+    <!-- Segmento de Redes Sociales: Ramallo en Bienestar -->
+    <section class="social-bienestar" id="redes" aria-labelledby="redesTitle">
+      <div class="social-ribbon" aria-hidden="true"></div>
+      <div class="social-inner">
+        <div class="social-header">
+          <div class="social-brand-block">
+            <div class="social-logo-frame">
+              <img src="assets/logo-ramallo-bienestar.png" alt="Logo oficial Ramallo Turismo — Es Bienestar · ramalloturismo.com">
+            </div>
+            <div class="social-brand-copy">
+              <div class="social-kicker">Comunidad &amp; Redes Sociales</div>
+              <h2 id="redesTitle">Ramallo en Bienestar</h2>
+              <p>Viví el ritmo del Paraná todos los días: Reels de playas y barrancas, escapadas de descanso, sabores ribereños y agenda en vivo del Partido de Ramallo.</p>
+            </div>
+          </div>
+          <div class="social-cta-group">
+            <div class="social-handle-chip">
+              <img src="assets/isotipo-ramallo-bienestar.png" alt="" aria-hidden="true">
+              <span id="socialMainHandle">@ramalloenbienestar</span>
+            </div>
+            <div class="social-cta-buttons">
+              <a id="socialPrimaryBtn" href="https://www.instagram.com/ramalloenbienestar/" target="_blank" rel="noopener noreferrer" class="btn-social-primary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                Seguir en Instagram
+              </a>
+              <button type="button" class="btn-social-secondary" onclick="shareRamallo()">
+                Compartir guía
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-channels-grid" id="socialChannelsGrid"></div>
+
+        <div class="reels-subhead">
+          <h3>Reels y contenidos de Ramallo en Bienestar</h3>
+          <span>Explorá nuestras series en video vertical y guías rápidas</span>
+        </div>
+
+        <div class="reels-grid" id="reelsGrid"></div>
+
+        <div class="ugc-bar">
+          <div class="ugc-text">
+            <strong>¿Estuviste en Ramallo?</strong> Etiquetanos en tus fotos e historias para sumarte a la comunidad. Tocá para copiar un hashtag:
+          </div>
+          <div class="hashtag-list">
+            <button type="button" class="hashtag-btn" onclick="copyHashtag('#RamalloEnBienestar')">#RamalloEnBienestar</button>
+            <button type="button" class="hashtag-btn" onclick="copyHashtag('#RamalloEsBienestar')">#RamalloEsBienestar</button>
+            <button type="button" class="hashtag-btn" onclick="copyHashtag('#RamalloTurismo')">#RamalloTurismo</button>
+            <button type="button" class="hashtag-btn" onclick="copyHashtag('#EscapadaAlParana')">#EscapadaAlParana</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Sección Patrimonio con QR y Audio-guía integrada -->
     <div class="sec-head" id="patrimonio">
       <div>
@@ -609,9 +1078,25 @@
   </main>
 
   <footer>
-    <strong>Ramallo Turismo · ramalloturismo.com</strong><br>
-    Guía de alojamientos, gastronomía, escapadas, rutas y patrimonio del Partido de Ramallo, Buenos Aires.
+    <div class="footer-inner">
+      <div class="footer-logo-badge">
+        <img src="assets/logo-ramallo-bienestar.png" alt="Ramallo Turismo — Es Bienestar · ramalloturismo.com">
+      </div>
+      <div>
+        <strong>Ramallo Turismo · Es Bienestar · ramalloturismo.com</strong><br>
+        Guía de alojamientos, gastronomía, escapadas, rutas, patrimonio y comunidad <strong>Ramallo en Bienestar</strong> del Partido de Ramallo, Buenos Aires.
+      </div>
+      <div class="footer-links" id="footerSocialLinks">
+        <a href="#explorar">Alojamiento y Gastronomía</a>
+        <a href="#rutas">Rutas Temáticas</a>
+        <a href="#redes">Ramallo en Bienestar</a>
+        <a href="#patrimonio">Patrimonio QR</a>
+        <a href="#cuponera">Cuponera</a>
+      </div>
+    </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Asistente IA Flotante -->
   <button class="chat-fab" onclick="toggleChat()">💬 Asistente Ramallo</button>
@@ -621,7 +1106,7 @@
       <span style="cursor:pointer;" onclick="toggleChat()">✕</span>
     </div>
     <div class="chat-body" id="chatBody">
-      <div class="msg-bot">¡Hola! Consultame dónde dormir, dónde comer pescado de río, cómo llegar desde Buenos Aires o qué sitios históricos visitar.</div>
+      <div class="msg-bot">¡Hola! Consultame dónde dormir, dónde comer pescado de río, cómo llegar desde Buenos Aires, qué sitios históricos visitar o seguinos en Ramallo en Bienestar.</div>
     </div>
     <div class="chat-foot">
       <input type="text" id="chatInput" placeholder="Escribí tu consulta..." onkeypress="if(event.key==='Enter') sendChat()">
@@ -630,6 +1115,84 @@
   </div>
 
   <script>
+    // 0. REDES SOCIALES — RAMALLO EN BIENESTAR (Editá acá los enlaces o usuarios oficiales en un solo lugar)
+    const SOCIAL_CONFIG = {
+      mainHandle: "@ramalloenbienestar",
+      mainInstagramUrl: "https://www.instagram.com/ramalloenbienestar/",
+      channels: [
+        {
+          id: "instagram",
+          nombre: "Instagram",
+          handle: "@ramalloenbienestar",
+          url: "https://www.instagram.com/ramalloenbienestar/",
+          desc: "Reels de playas, atardeceres en las barrancas, historias diarias y recomendaciones de escapada.",
+          iconClass: "icon-ig",
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>'
+        },
+        {
+          id: "tiktok",
+          nombre: "TikTok",
+          handle: "@ramalloenbienestar",
+          url: "https://www.tiktok.com/@ramalloenbienestar",
+          desc: "Videos cortos 9:16 con recorridos por la Costanera, El Paraíso, gastronomía y tips para tu viaje.",
+          iconClass: "icon-tt",
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>'
+        },
+        {
+          id: "youtube",
+          nombre: "YouTube",
+          handle: "@ramalloenbienestar",
+          url: "https://www.youtube.com/@ramalloenbienestar",
+          desc: "Recorridos completos, videos de la costa del Paraná y especiales de Ramallo en Bienestar.",
+          iconClass: "icon-yt",
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>'
+        },
+        {
+          id: "facebook",
+          nombre: "Facebook",
+          handle: "@ramalloenbienestar",
+          url: "https://www.facebook.com/ramalloenbienestar/",
+          desc: "Agenda cultural de fin de semana, ferias de artesanos, novedades y comunidad viajera.",
+          iconClass: "icon-fb",
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>'
+        }
+      ],
+      reels: [
+        {
+          tag: "REEL · RÍO PARANÁ",
+          titulo: "Playas doradas y barrancas",
+          desc: "Paseo Viva el Río, bancos de arena e islas para disfrutar el agua a solo 2 horas de CABA.",
+          cta: "Ver en Instagram",
+          tone: "tone-rio",
+          url: "https://www.instagram.com/ramalloenbienestar/reels/"
+        },
+        {
+          tag: "REEL · NATURALEZA",
+          titulo: "Calma, verde y desconexión",
+          desc: "Cabañas rodeadas de parque, atardeceres silenciosos y escapadas de bienestar todo el año.",
+          cta: "Ver en Instagram",
+          tone: "tone-verde",
+          url: "https://www.instagram.com/ramalloenbienestar/reels/"
+        },
+        {
+          tag: "REEL · GASTRONOMÍA",
+          titulo: "Sabores ribereños y campo",
+          desc: "Boga despinada a la parrilla frente al canal principal y almacenes históricos de El Paraíso.",
+          cta: "Ver en Instagram",
+          tone: "tone-sol",
+          url: "https://www.instagram.com/ramalloenbienestar/reels/"
+        },
+        {
+          tag: "REEL · PATRIMONIO",
+          titulo: "Historia, cultura y agenda",
+          desc: "De la Ruta Borges y el Paso del Tonelero a las ferias costeras y música del fin de semana.",
+          cta: "Ver en YouTube",
+          tone: "tone-cultura",
+          url: "https://www.youtube.com/@ramalloenbienestar"
+        }
+      ]
+    };
+
     // 1. PRESTADORES Y LUGARES (Editá acá tus cabañas fundadoras y comercios)
     const lugares = [
       {
@@ -640,7 +1203,7 @@
         disp: "Disponible este finde",
         desc: "Cabañas amplias rodeadas de parque arbolado, piscina, parrilla individual y acceso rápido a las playas del río Paraná.",
         amenities: "Piscina · Parrilla · Wi-Fi · Estacionamiento · Aire acondicionado",
-        wa: "55491151124225"
+        wa: "5491151124225"
       },
       {
         nombre: "Cabañas de Campo — El Paraíso",
@@ -722,6 +1285,76 @@
     let currentCat = 'all';
     let currentSite = sitios[0];
     let currentLang = 'es';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function renderSocial() {
+      document.getElementById('socialMainHandle').textContent = SOCIAL_CONFIG.mainHandle;
+      document.getElementById('socialPrimaryBtn').href = SOCIAL_CONFIG.mainInstagramUrl;
+
+      const chGrid = document.getElementById('socialChannelsGrid');
+      chGrid.innerHTML = SOCIAL_CONFIG.channels.map(c => `
+        <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="channel-card" aria-label="Abrir ${c.nombre} de Ramallo en Bienestar (${c.handle})">
+          <div>
+            <div class="channel-top">
+              <div class="channel-icon ${c.iconClass}" aria-hidden="true">${c.svg}</div>
+              <span class="channel-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div style="margin-top:12px;">
+              <div class="channel-name">${c.nombre}</div>
+              <div class="channel-handle">${c.handle}</div>
+            </div>
+          </div>
+          <p class="channel-desc">${c.desc}</p>
+        </a>
+      `).join('');
+
+      const rGrid = document.getElementById('reelsGrid');
+      rGrid.innerHTML = SOCIAL_CONFIG.reels.map(r => `
+        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="reel-card ${r.tone}">
+          <div>
+            <div class="reel-top">
+              <span class="reel-tag">${r.tag}</span>
+              <span class="reel-play" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </span>
+            </div>
+            <h4>${r.titulo}</h4>
+            <p>${r.desc}</p>
+          </div>
+          <div class="reel-foot">
+            <span>${r.cta}</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function copyHashtag(tag) {
+      if (navigator.clipboard) navigator.clipboard.writeText(tag).catch(() => {});
+      showToast('Hashtag copiado: ' + tag + ' · ¡Etiquetanos en tu escapada!');
+    }
+
+    function shareRamallo() {
+      const shareData = {
+        title: 'Ramallo Turismo — Es Bienestar',
+        text: 'Descubrí playas del Paraná, cabañas, gastronomía y la comunidad Ramallo en Bienestar.',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+        showToast('Enlace de Ramallo Turismo copiado para compartir');
+      }
+    }
 
     function renderPlaces() {
       const q = document.getElementById('heroInput').value.toLowerCase();
@@ -747,7 +1380,7 @@
             <div class="amenities">✓ ${l.amenities}</div>
           </div>
           <div class="card-actions">
-            <a href="https://wa.me/${l.wa}?text=Hola!%20Los%20vi%20en%20ramayoturismo.com%20y%20quiero%20consultar%20disponibilidad%20en%20${encodeURIComponent(l.nombre)}" target="_blank" class="btn-sm btn-primary">Consultar por WhatsApp</a>
+            <a href="https://wa.me/${l.wa}?text=Hola!%20Los%20vi%20en%20ramalloturismo.com%20y%20quiero%20consultar%20disponibilidad%20en%20${encodeURIComponent(l.nombre)}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Consultar por WhatsApp</a>
           </div>
         </article>
       `).join('');
@@ -811,8 +1444,8 @@
     }
 
     function copyCode(code) {
-      if (navigator.clipboard) navigator.clipboard.writeText(code);
-      alert('Código copiado: ' + code + '\nPresentalo o mencionalo al escribir por WhatsApp al prestador.');
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+      showToast('Código copiado: ' + code + ' · Mencionalo por WhatsApp al prestador');
     }
 
     function toggleChat() {
@@ -825,10 +1458,13 @@
       const body = document.getElementById('chatBody');
       const txt = inp.value.trim();
       if (!txt) return;
-      body.innerHTML += `<div class="msg-user">${txt}</div>`;
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg-user';
+      userMsg.textContent = txt;
+      body.appendChild(userMsg);
       inp.value = '';
       const q = txt.toLowerCase();
-      let reply = "Podés filtrar alojamientos, gastronomía y actividades arriba, o explorar los 11 sitios históricos con audio-guía.";
+      let reply = "Podés filtrar alojamientos, gastronomía y actividades arriba, explorar los 11 sitios históricos o seguir nuestras redes en Ramallo en Bienestar.";
       if (q.includes('dormir') || q.includes('cabaña') || q.includes('hotel') || q.includes('posada')) {
         reply = "Tenés cabañas destacadas en Costanera y El Paraíso, además de Posada Los Ángelos y Hotel Costanera, todas con WhatsApp directo.";
       } else if (q.includes('llegar') || q.includes('ruta') || q.includes('distancia')) {
@@ -837,14 +1473,20 @@
         reply = "Sobre la Costanera encontrás parrillas especializadas en boga y dorado al río, y en El Paraíso almacenes de campo tradicionales.";
       } else if (q.includes('patrimonio') || q.includes('museo') || q.includes('historia')) {
         reply = "En la sección Patrimonio QR podés recorrer los 11 sitios históricos (Museo Rabagliati, Estancia La Rivera, Paso del Tonelero, El Galpón del Flaco y más).";
+      } else if (q.includes('redes') || q.includes('instagram') || q.includes('tiktok') || q.includes('youtube') || q.includes('bienestar') || q.includes('reel')) {
+        reply = "En la sección Ramallo en Bienestar tenés acceso directo a nuestro Instagram, TikTok, YouTube y Facebook con Reels de playas, gastronomía y agenda en vivo.";
       }
       setTimeout(() => {
-        body.innerHTML += `<div class="msg-bot">${reply}</div>`;
+        const botMsg = document.createElement('div');
+        botMsg.className = 'msg-bot';
+        botMsg.textContent = reply;
+        body.appendChild(botMsg);
         body.scrollTop = body.scrollHeight;
       }, 250);
     }
 
     renderPlaces();
+    renderSocial();
     renderPatrimonioList();
   </script>
 </body>
