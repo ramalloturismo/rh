@@ -286,14 +286,49 @@
     }
     .audio-bar {
       background: #f1f5f9;
-      border-radius: 10px;
-      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .audio-bar-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+    }
+    .audio-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .audio-progress-track {
+      flex: 1;
+      height: 7px;
+      background: #dbe4ee;
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .audio-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+    .audio-time {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 74px;
+      text-align: right;
     }
     .lang-btn {
       border: 1px solid var(--border);
@@ -314,7 +349,10 @@
       font-weight: 700;
       font-size: 0.86rem;
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
+    .play-btn:hover { opacity: 0.94; transform: translateY(-1px); }
+    .play-btn.playing { background: var(--primary); }
     .sites-mini-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -1031,15 +1069,23 @@
       </div>
 
       <div class="audio-bar">
-        <div>
-          <strong id="audioLabel" style="font-size:0.92rem;">🎧 Audio-guía en Español</strong>
-          <span style="font-size:0.82rem; color:var(--muted); display:block;">Disponible en Español, Inglés y Portugués</span>
+        <div class="audio-bar-top">
+          <div>
+            <strong id="audioLabel" style="font-size:0.92rem;">🎧 Audio-guía en Español</strong>
+            <span id="audioSubtitle" style="font-size:0.82rem; color:var(--muted); display:block;">Voz oficial de Ramallo Turismo · Disponible en Español, Inglés y Portugués</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="lang-btn active" onclick="setLang('es', this)">ES</button>
+            <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+            <button class="lang-btn" onclick="setLang('pt', this)">PT</button>
+            <button class="play-btn" id="speakBtn" onclick="toggleSpeech()">▶ Escuchar relato</button>
+          </div>
         </div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button class="lang-btn active" onclick="setLang('es', this)">ES</button>
-          <button class="lang-btn" onclick="setLang('en', this)">EN</button>
-          <button class="lang-btn" onclick="setLang('pt', this)">PT</button>
-          <button class="play-btn" id="speakBtn" onclick="toggleSpeech()">▶ Escuchar relato</button>
+        <div class="audio-progress-row">
+          <div class="audio-progress-track" id="audioProgressTrack" onclick="seekAudio(event)" role="slider" aria-label="Progreso del relato" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="audio-progress-fill" id="audioProgressFill"></div>
+          </div>
+          <span class="audio-time" id="audioTime">0:00 / 0:00</span>
         </div>
       </div>
 
@@ -1395,12 +1441,89 @@
       `).join('');
     }
 
+    const audioPlayer = new Audio();
+    audioPlayer.preload = 'metadata';
+
+    function formatAudioTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getAudioSrc(siteId, lang) {
+      const padded = String(siteId).padStart(2, '0');
+      return `assets/audio/sitio-${padded}-${lang}.mp3`;
+    }
+
+    function resetAudioUI() {
+      const btn = document.getElementById('speakBtn');
+      const fill = document.getElementById('audioProgressFill');
+      const track = document.getElementById('audioProgressTrack');
+      const timeEl = document.getElementById('audioTime');
+      const labels = { es: '▶ Escuchar relato', en: '▶ Listen to story', pt: '▶ Ouvir relato' };
+      btn.textContent = labels[currentLang] || labels.es;
+      btn.classList.remove('playing');
+      if (fill) fill.style.width = '0%';
+      if (track) track.setAttribute('aria-valuenow', '0');
+      if (timeEl) {
+        const dur = isFinite(audioPlayer.duration) && audioPlayer.duration > 0 ? formatAudioTime(audioPlayer.duration) : '0:00';
+        timeEl.textContent = `0:00 / ${dur}`;
+      }
+    }
+
+    function stopCurrentAudio() {
+      audioPlayer.pause();
+      try { audioPlayer.currentTime = 0; } catch (_) {}
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      resetAudioUI();
+    }
+
+    function prepareCurrentAudio() {
+      const src = getAudioSrc(currentSite.id, currentLang);
+      if (audioPlayer.dataset.loadedSrc !== src) {
+        audioPlayer.src = src;
+        audioPlayer.dataset.loadedSrc = src;
+        audioPlayer.load();
+      }
+      resetAudioUI();
+    }
+
+    audioPlayer.addEventListener('loadedmetadata', () => {
+      const timeEl = document.getElementById('audioTime');
+      if (timeEl && isFinite(audioPlayer.duration)) {
+        timeEl.textContent = `${formatAudioTime(audioPlayer.currentTime)} / ${formatAudioTime(audioPlayer.duration)}`;
+      }
+    });
+
+    audioPlayer.addEventListener('timeupdate', () => {
+      if (!isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) return;
+      const pct = Math.min(100, (audioPlayer.currentTime / audioPlayer.duration) * 100);
+      const fill = document.getElementById('audioProgressFill');
+      const track = document.getElementById('audioProgressTrack');
+      const timeEl = document.getElementById('audioTime');
+      if (fill) fill.style.width = pct.toFixed(1) + '%';
+      if (track) track.setAttribute('aria-valuenow', String(Math.round(pct)));
+      if (timeEl) timeEl.textContent = `${formatAudioTime(audioPlayer.currentTime)} / ${formatAudioTime(audioPlayer.duration)}`;
+    });
+
+    audioPlayer.addEventListener('ended', () => {
+      resetAudioUI();
+    });
+
+    function seekAudio(event) {
+      if (!isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) return;
+      const track = document.getElementById('audioProgressTrack');
+      const rect = track.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      audioPlayer.currentTime = ratio * audioPlayer.duration;
+    }
+
     function selectSite(id) {
       const s = sitios.find(item => item.id === id);
       if (!s) return;
       currentSite = s;
-      window.speechSynthesis.cancel();
-      document.getElementById('speakBtn').textContent = '▶ Escuchar relato';
+      stopCurrentAudio();
       document.getElementById('pTag').textContent = s.tag;
       document.getElementById('pTitle').textContent = s.nombre;
       document.getElementById('pCopete').textContent = s.copete;
@@ -1408,6 +1531,7 @@
       document.getElementById('pCurious').innerHTML = `<strong>💡 Dato curioso:</strong> ${s.curioso}`;
       document.getElementById('pZone').textContent = '📍 ' + s.zona;
       document.getElementById('pHours').textContent = '🕒 ' + s.horarios;
+      prepareCurrentAudio();
       renderPatrimonioList();
     }
 
@@ -1416,23 +1540,49 @@
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const labels = { es: '🎧 Audio-guía en Español', en: '🎧 Audio Guide in English', pt: '🎧 Áudio-guia em Português' };
+      const subs = {
+        es: 'Voz oficial de Ramallo Turismo · Disponible en Español, Inglés y Portugués',
+        en: 'Official Ramallo Turismo voice · Available in Spanish, English & Portuguese',
+        pt: 'Voz oficial de Ramallo Turismo · Disponível em Espanhol, Inglês e Português'
+      };
       document.getElementById('audioLabel').textContent = labels[lang];
-      window.speechSynthesis.cancel();
-      document.getElementById('speakBtn').textContent = '▶ Escuchar relato';
+      const subEl = document.getElementById('audioSubtitle');
+      if (subEl) subEl.textContent = subs[lang] || subs.es;
+      stopCurrentAudio();
+      prepareCurrentAudio();
     }
 
     function toggleSpeech() {
       const btn = document.getElementById('speakBtn');
-      if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        btn.textContent = '▶ Escuchar relato';
+      const pauseLabels = { es: '⏸ Pausar relato', en: '⏸ Pause story', pt: '⏸ Pausar relato' };
+      const resumeLabels = { es: '▶ Continuar relato', en: '▶ Resume story', pt: '▶ Continuar relato' };
+
+      if (!audioPlayer.paused && !audioPlayer.ended) {
+        audioPlayer.pause();
+        btn.textContent = resumeLabels[currentLang] || resumeLabels.es;
+        btn.classList.remove('playing');
         return;
       }
-      const utter = new SpeechSynthesisUtterance(`${currentSite.nombre}. ${currentSite.copete}. ${currentSite.historia}`);
-      utter.lang = currentLang === 'en' ? 'en-US' : currentLang === 'pt' ? 'pt-BR' : 'es-AR';
-      utter.onend = () => { btn.textContent = '▶ Escuchar relato'; };
-      btn.textContent = '⏹ Detener audio';
-      window.speechSynthesis.speak(utter);
+
+      const src = getAudioSrc(currentSite.id, currentLang);
+      if (audioPlayer.dataset.loadedSrc !== src) {
+        audioPlayer.src = src;
+        audioPlayer.dataset.loadedSrc = src;
+      }
+
+      btn.textContent = pauseLabels[currentLang] || pauseLabels.es;
+      btn.classList.add('playing');
+      audioPlayer.play().catch(() => {
+        // If requested language audio file is unavailable, fall back to official Spanish studio voice
+        if (currentLang !== 'es') {
+          const esSrc = getAudioSrc(currentSite.id, 'es');
+          audioPlayer.src = esSrc;
+          audioPlayer.dataset.loadedSrc = esSrc;
+          audioPlayer.play().catch(() => resetAudioUI());
+        } else {
+          resetAudioUI();
+        }
+      });
     }
 
     function copyCode(code) {
@@ -1479,7 +1629,13 @@
 
     renderPlaces();
     renderSocial();
-    renderPatrimonioList();
+    const initialSiteParam = parseInt(new URLSearchParams(window.location.search).get('sitio'), 10);
+    if (initialSiteParam && sitios.some(s => s.id === initialSiteParam)) {
+      selectSite(initialSiteParam);
+    } else {
+      prepareCurrentAudio();
+      renderPatrimonioList();
+    }
   </script>
 </body>
 </html>
