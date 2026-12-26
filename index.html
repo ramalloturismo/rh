@@ -131,6 +131,14 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    a.widget-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 26px rgba(15,76,92,0.14);
     }
     .widget-icon {
       font-size: 1.75rem;
@@ -144,8 +152,28 @@
       flex-shrink: 0;
     }
     .widget-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .widget-val { font-size: 1.08rem; font-weight: 800; color: var(--primary); }
-    .widget-sub { font-size: 0.84rem; color: var(--muted); }
+    .widget-val { font-size: 1.04rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .widget-sub { font-size: 0.82rem; color: var(--muted); }
+    .widget-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .river-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .river-badge.normal { background: #dcfce7; color: #166534; }
+    .river-badge.alerta { background: #fef3c7; color: #b45309; }
+    .river-badge.evacuacion { background: #fee2e2; color: #b91c1c; }
 
     /* Container & Section Headers */
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
@@ -238,7 +266,8 @@
     }
     .card h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--text); }
     .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 12px; }
-    .card-meta { font-size: 0.84rem; color: var(--text); margin-bottom: 8px; }
+    .card-meta { font-size: 0.84rem; color: var(--text); margin-bottom: 4px; }
+    .card-address { font-size: 0.81rem; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
     .amenities { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
     .card-actions { display: flex; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
     .btn-sm {
@@ -246,14 +275,31 @@
       text-align: center;
       padding: 9px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
+    .btn-ig {
+      background: linear-gradient(135deg, #833ab4 0%, #c13584 52%, #e1306c 100%);
+      color: #fff;
+    }
+    .btn-ig:hover { filter: brightness(0.95); }
+    .btn-map {
+      flex: 0 0 auto;
+      background: #f1f5f9;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+    }
+    .btn-map:hover { background: var(--teal-soft); border-color: var(--primary); }
     .btn-outline { background: #f1f5f9; color: var(--primary); }
 
     /* Itinerarios & Rutas */
@@ -446,12 +492,25 @@
       overflow: hidden;
       z-index: 200;
     }
-    .chat-head { background: var(--primary); color: #fff; padding: 14px 16px; font-weight: 700; display: flex; justify-content: space-between; }
-    .chat-body { padding: 14px; height: 220px; overflow-y: auto; font-size: 0.88rem; display: flex; flex-direction: column; gap: 10px; }
-    .msg-bot { background: #f1f5f9; padding: 10px 12px; border-radius: 10px; color: var(--text); }
-    .msg-user { background: var(--primary); color: #fff; padding: 10px 12px; border-radius: 10px; align-self: flex-end; }
+    .chat-head { background: var(--primary); color: #fff; padding: 14px 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .chat-body { padding: 14px; height: 240px; overflow-y: auto; font-size: 0.88rem; display: flex; flex-direction: column; gap: 10px; }
+    .msg-bot { background: #f1f5f9; padding: 10px 12px; border-radius: 10px; color: var(--text); line-height: 1.45; }
+    .msg-bot a { color: var(--primary); font-weight: 700; text-decoration: underline; }
+    .msg-user { background: var(--primary); color: #fff; padding: 10px 12px; border-radius: 10px; align-self: flex-end; max-width: 85%; }
+    .chat-quick-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #f8fafc; border-top: 1px solid var(--border); }
+    .chat-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary);
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chat-chip:hover { background: var(--teal-soft); border-color: var(--primary); }
     .chat-foot { display: flex; border-top: 1px solid var(--border); }
-    .chat-foot input { flex: 1; border: none; padding: 10px; outline: none; font-size: 0.88rem; }
+    .chat-foot input { flex: 1; border: none; padding: 10px 12px; outline: none; font-size: 0.88rem; }
     .chat-foot button { background: var(--accent); color: #fff; border: none; padding: 0 14px; font-weight: 700; cursor: pointer; }
 
     /* Ramallo en Bienestar — Redes Sociales */
@@ -894,7 +953,7 @@
   <section class="hero">
     <div class="hero-badge">ESCAPADAS AL RÍO PARANÁ · A 200 KM DE CABA Y 90 KM DE ROSARIO</div>
     <h1>Ramallo, naturaleza, playas y buena mesa</h1>
-    <p>Barrancas sobre el Paraná, islas, historia y descanso rural. Consultá directo por WhatsApp con cabañas, posadas y prestadores locales sin intermediarios.</p>
+    <p>Barrancas sobre el Paraná, islas, historia y descanso rural. Consultá alojamientos directo por Instagram (@ramalloesbienestar) y prestadores locales sin intermediarios.</p>
     <div class="hero-search">
       <input type="text" id="heroInput" placeholder="Buscá cabañas, parrillas, playas, El Paraíso o museos..." onkeyup="renderPlaces()">
       <button onclick="document.getElementById('explorar').scrollIntoView()">Buscar</button>
@@ -903,22 +962,24 @@
 
   <!-- Widgets rápidos -->
   <div class="widgets-wrap">
-    <div class="widget-card">
+    <a class="widget-card" id="comoLlegarCard" href="https://www.google.com/maps/dir/?api=1&destination=Ramallo,+Provincia+de+Buenos+Aires,+Argentina" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a Ramallo en Google Maps">
       <div class="widget-icon">🚗</div>
       <div>
         <div class="widget-label">Cómo llegar</div>
         <div class="widget-val">Ruta Nac. 9 (Km 200)</div>
         <div class="widget-sub">2 h desde Buenos Aires · 1 h desde Rosario</div>
+        <span class="widget-action">🗺️ Ver ruta en Google Maps ↗</span>
       </div>
-    </div>
-    <div class="widget-card">
+    </a>
+    <a class="widget-card" id="paranaCard" href="https://contenidosweb.prefecturanaval.gob.ar/alturas/" target="_blank" rel="noopener noreferrer" aria-label="Altura del río Paraná en Ramallo según Prefectura Naval Argentina">
       <div class="widget-icon">🌊</div>
       <div>
-        <div class="widget-label">Río Paraná y Playas</div>
-        <div class="widget-val">Altura ref: 2.53 m · Navegable</div>
-        <div class="widget-sub">Costanera, bajadas náuticas y pesca</div>
+        <div class="widget-label">Río Paraná · Puerto Ramallo</div>
+        <div class="widget-val" id="paranaHeightVal">Altura: 3,54 m <span class="river-badge alerta" id="paranaStatusBadge">Alerta</span></div>
+        <div class="widget-sub" id="paranaHeightSub">Ref. Alerta 3,50 m · Evac. 4,00 m · 26/12/2026</div>
+        <span class="widget-action" id="paranaSourceAction">⚓ Prefectura Naval Argentina ↗</span>
       </div>
-    </div>
+    </a>
     <div class="widget-card">
       <div class="widget-icon">📅</div>
       <div>
@@ -935,7 +996,7 @@
     <div class="sec-head" id="explorar">
       <div>
         <h2>Dónde dormir, qué comer y qué hacer</h2>
-        <p>Contacto directo por WhatsApp con cada establecimiento, sin registros obligatorios.</p>
+        <p>Alojamientos con ubicación en Google Maps y consulta directa por Instagram (@ramalloesbienestar), sin registros obligatorios.</p>
       </div>
     </div>
 
@@ -1163,18 +1224,24 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Asistente IA Flotante -->
-  <button class="chat-fab" onclick="toggleChat()">💬 Asistente Ramallo</button>
-  <div class="chat-box" id="chatBox">
+  <button type="button" class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatBox" onclick="toggleChat()">💬 Asistente Ramallo</button>
+  <div class="chat-box" id="chatBox" role="dialog" aria-label="Asistente Ramallo">
     <div class="chat-head">
-      <span>Asistente Ramallo</span>
-      <span style="cursor:pointer;" onclick="toggleChat()">✕</span>
+      <span>💬 Asistente Ramallo</span>
+      <button type="button" aria-label="Cerrar asistente" style="background:none;border:none;color:#fff;font-size:1rem;cursor:pointer;" onclick="toggleChat()">✕</button>
     </div>
     <div class="chat-body" id="chatBody">
-      <div class="msg-bot">¡Hola! Consultame dónde dormir, dónde comer pescado de río, cómo llegar desde Buenos Aires, qué sitios históricos visitar o seguinos en Instagram (@ramalloesbienestar).</div>
+      <div class="msg-bot">¡Hola! Consultame sobre alojamientos, altura del río Paraná (Prefectura Naval), cómo llegar por Google Maps, playas, gastronomía o los relatos con audio-guía de Ramallo.</div>
+    </div>
+    <div class="chat-quick-row">
+      <button type="button" class="chat-chip" onclick="askQuick('¿Dónde me puedo alojar?')">🏨 Alojamientos</button>
+      <button type="button" class="chat-chip" onclick="askQuick('¿Cuál es la altura del río Paraná?')">🌊 Río Paraná</button>
+      <button type="button" class="chat-chip" onclick="askQuick('¿Cómo llegar a Ramallo?')">🗺️ Cómo llegar</button>
+      <button type="button" class="chat-chip" onclick="askQuick('Contame de los relatos y patrimonio')">🎧 Relatos QR</button>
     </div>
     <div class="chat-foot">
-      <input type="text" id="chatInput" placeholder="Escribí tu consulta..." onkeypress="if(event.key==='Enter') sendChat()">
-      <button onclick="sendChat()">Enviar</button>
+      <input type="text" id="chatInput" placeholder="Escribí tu consulta..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendChat(); }">
+      <button type="button" onclick="sendChat()">Enviar</button>
     </div>
   </div>
 
@@ -1231,52 +1298,74 @@
       ]
     };
 
-    // 1. PRESTADORES Y LUGARES (Editá acá tus cabañas fundadoras y comercios)
+    // 1. PRESTADORES Y LUGARES (Alojamientos con ubicación real y consulta por Instagram)
     const lugares = [
       {
-        nombre: "Cabañas Destacadas — Costa del Paraná",
+        nombre: "Río Holístico — Estadía de Bienestar",
         cat: "Alojamiento",
         zona: "Costanera",
+        direccion: "Zona ribereña, B2915 Ramallo, Prov. de Buenos Aires (a 6 km del centro)",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rio+Holistico+Ramallo+Buenos+Aires",
         destacado: true,
         disp: "Disponible este finde",
-        desc: "Cabañas amplias rodeadas de parque arbolado, piscina, parrilla individual y acceso rápido a las playas del río Paraná.",
-        amenities: "Piscina · Parrilla · Wi-Fi · Estacionamiento · Aire acondicionado",
-        wa: "5491151124225"
+        desc: "Espacio de bienestar y descanso rodeado de verde y cerca del Paraná, ideal para escapadas en pareja, duplas o grupos con foco en desconexión.",
+        amenities: "Parque arbolado · Quincho y parrilla · Bicicletas · Wi-Fi · Estacionamiento · Aire acondicionado",
+        instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
       },
       {
-        nombre: "Cabañas de Campo — El Paraíso",
+        nombre: "Cabañas Costa de Ramallo",
         cat: "Alojamiento",
-        zona: "El Paraíso",
+        zona: "Costanera",
+        direccion: "Av. Costanera Rafael Obligado, B2915 Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Costanera+Rafael+Obligado+Ramallo+Buenos+Aires",
         destacado: true,
         disp: "Disponible este finde",
-        desc: "Descanso rural de categoría entre arboledas centenarias, ideal para familias y escapadas de desconexión cerca del río.",
-        amenities: "Parque · Piscina · Parrilla · Desayuno seco · Pet Friendly",
-        wa: "5491151124225"
+        desc: "Complejo de cabañas sobre la Costanera frente al río Paraná, con parque arbolado, parrillas individuales y acceso directo a las playas municipales.",
+        amenities: "Frente al río · Parque · Parrilla individual · Wi-Fi · Estacionamiento · Aire acondicionado",
+        instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
+      },
+      {
+        nombre: "Camberland Ramallo Resort & Spa",
+        cat: "Alojamiento",
+        zona: "Costanera",
+        direccion: "San Lorenzo 1055, B2915 Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Camberland+Ramallo+Resort+%26+Spa+San+Lorenzo+1055+Ramallo+Buenos+Aires",
+        destacado: true,
+        disp: "Habitaciones disponibles",
+        desc: "Resort y spa frente a las barrancas del río Paraná con vistas panorámicas, piscinas exterior e interior climatizada, circuito de spa y restaurante propio.",
+        amenities: "Vista al Paraná · Spa y piscinas · Desayuno incluido · Restaurante · Wi-Fi · Recepción 24 h",
+        instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
       },
       {
         nombre: "Posada Los Ángelos",
         cat: "Alojamiento",
-        zona: "Costanera",
+        zona: "Ramallo Centro",
+        direccion: "San Francisco Javier 1354, B2915 Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Posada+Los+Angelos+San+Francisco+Javier+1354+Ramallo+Buenos+Aires",
         destacado: false,
-        disp: "2 unidades libres",
-        desc: "Posada con entorno natural, jardín y cercanía inmediata al paseo costero y balnearios.",
-        amenities: "Jardín · Wi-Fi · Estacionamiento · Acepta mascotas chicas",
-        wa: "5491151124225"
+        disp: "Unidades disponibles",
+        desc: "Posada boutique restaurada sobre una casona familiar histórica en pleno centro de Ramallo, con terraza, jardín arbolado y atención personalizada.",
+        amenities: "Casona histórica · Terraza y jardín · Aire acondicionado · Wi-Fi · Estacionamiento privado",
+        instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
       },
       {
-        nombre: "Hotel Costanera",
+        nombre: "Alojamiento Rural El Paraíso",
         cat: "Alojamiento",
-        zona: "Costanera",
+        zona: "El Paraíso",
+        direccion: "María Unzué de Alvear 494, B2916 El Paraíso, Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Maria+Unzue+de+Alvear+494+El+Paraiso+Ramallo+Buenos+Aires",
         destacado: false,
-        disp: "Habitaciones disponibles",
-        desc: "Vista panorámica al río Paraná, desayuno incluido y ubicación estratégica frente a la Costanera.",
-        amenities: "Vista al río · Desayuno · Wi-Fi · Recepción 24 h",
-        wa: "5491151124225"
+        disp: "Disponible este finde",
+        desc: "Descanso rural entre arboledas centenarias en la tranquila localidad de El Paraíso, a metros del Apeadero histórico, circuitos de cicloturismo y almacenes de campo.",
+        amenities: "Entorno rural · Parque privado · Parrilla · Wi-Fi · Estacionamiento · Pet Friendly",
+        instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
       },
       {
         nombre: "Parrilla y Pescados del Paraná",
         cat: "Gastronomía",
         zona: "Costanera",
+        direccion: "Paseo Ribereño / Costanera, B2915 Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Costanera+Ramallo+Buenos+Aires",
         destacado: false,
         disp: "Mediodía y noche",
         desc: "Boga despinada y dorado a la parrilla, cortes tradicionales y terraza frente al río.",
@@ -1287,16 +1376,20 @@
         nombre: "Almacén de Campo El Paraíso",
         cat: "Gastronomía",
         zona: "El Paraíso",
+        direccion: "El Paraíso, Partido de Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=El+Paraiso+Ramallo+Buenos+Aires",
         destacado: false,
         disp: "Sábados, domingos y feriados",
         desc: "Picadas artesanales, empanadas criollas, pastas caseras y vinos regionales en esquina histórica.",
-        amenities: "Patio arbolado · Productos regionales · Reservas por WhatsApp",
+        amenities: "Patio arbolado · Productos regionales · Reservas previas",
         wa: "5493407441764"
       },
       {
         nombre: "Excursiones Náuticas y Pesca",
         cat: "Actividades",
         zona: "Costanera",
+        direccion: "Bajada Náutica Costanera, B2915 Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Paseo+Viva+el+Rio+Ramallo+Buenos+Aires",
         destacado: false,
         disp: "Salidas con reserva",
         desc: "Cruces a islas y bancos de arena, paseos en lancha por arroyos y jornadas guiadas de pesca deportiva.",
@@ -1394,17 +1487,32 @@
       }
     }
 
+    const IG_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>';
+
+    function normalizeText(str) {
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
     function renderPlaces() {
-      const q = document.getElementById('heroInput').value.toLowerCase();
+      const q = normalizeText(document.getElementById('heroInput').value.trim());
       const z = document.getElementById('zoneSelect').value;
       const grid = document.getElementById('placesGrid');
       const filtered = lugares.filter(l => {
         const matchCat = currentCat === 'all' || l.cat === currentCat;
         const matchZone = z === 'all' || l.zona === z;
-        const matchQ = l.nombre.toLowerCase().includes(q) || l.desc.toLowerCase().includes(q) || l.zona.toLowerCase().includes(q) || l.amenities.toLowerCase().includes(q);
+        const haystack = normalizeText(`${l.nombre} ${l.desc} ${l.zona} ${l.direccion || ''} ${l.amenities}`);
+        const matchQ = !q || haystack.includes(q);
         return matchCat && matchZone && matchQ;
       });
-      grid.innerHTML = filtered.map(l => `
+      grid.innerHTML = filtered.map(l => {
+        const isLodging = l.cat === 'Alojamiento' || Boolean(l.instagramUrl);
+        const primaryBtn = isLodging
+          ? `<a href="${l.instagramUrl || SOCIAL_CONFIG.mainInstagramUrl}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ig" aria-label="Consultar ${l.nombre} por Instagram">${IG_ICON_SVG} Consultar por Instagram</a>`
+          : `<a href="https://wa.me/${l.wa}?text=Hola!%20Los%20vi%20en%20ramalloturismo.com%20y%20quiero%20consultar%20disponibilidad%20en%20${encodeURIComponent(l.nombre)}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Consultar por WhatsApp</a>`;
+        const mapBtn = l.mapsUrl
+          ? `<a href="${l.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-map" title="Ver ubicación en Google Maps" aria-label="Ver ${l.nombre} en Google Maps">🗺️ Mapa</a>`
+          : '';
+        return `
         <article class="card ${l.destacado ? 'featured-card' : ''}">
           <div>
             <div class="badges-row">
@@ -1414,14 +1522,17 @@
             </div>
             <h3>${l.nombre}</h3>
             <div class="card-meta">📍 Zona: <strong>${l.zona}</strong></div>
+            ${l.direccion ? `<div class="card-address">${l.direccion}</div>` : ''}
             <p>${l.desc}</p>
             <div class="amenities">✓ ${l.amenities}</div>
           </div>
           <div class="card-actions">
-            <a href="https://wa.me/${l.wa}?text=Hola!%20Los%20vi%20en%20ramalloturismo.com%20y%20quiero%20consultar%20disponibilidad%20en%20${encodeURIComponent(l.nombre)}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Consultar por WhatsApp</a>
+            ${primaryBtn}
+            ${mapBtn}
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function filterPlaces(cat, btn) {
@@ -1585,14 +1696,103 @@
       });
     }
 
+    const paranaState = {
+      altura: 3.54,
+      alerta: 3.5,
+      evacuacion: 4.0,
+      estado: 'Alerta',
+      fecha: '26/12/2026',
+      fuente: 'Prefectura Naval Argentina',
+      sourceUrl: 'https://contenidosweb.prefecturanaval.gob.ar/alturas/'
+    };
+
+    function formatAlturaAr(val) {
+      return Number(val).toFixed(2).replace('.', ',');
+    }
+
+    function renderParanaWidget() {
+      const valEl = document.getElementById('paranaHeightVal');
+      const subEl = document.getElementById('paranaHeightSub');
+      const actEl = document.getElementById('paranaSourceAction');
+      if (!valEl) return;
+      const cls = paranaState.estado === 'Evacuación' ? 'evacuacion' : paranaState.estado === 'Alerta' ? 'alerta' : 'normal';
+      valEl.innerHTML = `Altura: ${formatAlturaAr(paranaState.altura)} m <span class="river-badge ${cls}" id="paranaStatusBadge">${paranaState.estado}</span>`;
+      if (subEl) {
+        subEl.textContent = `Ref. Alerta ${formatAlturaAr(paranaState.alerta)} m · Evac. ${formatAlturaAr(paranaState.evacuacion)} m · ${paranaState.fecha}`;
+      }
+      if (actEl) {
+        actEl.textContent = `⚓ ${paranaState.fuente} ↗`;
+      }
+    }
+
+    async function loadParanaHeight() {
+      try {
+        const res = await fetch('/api/parana', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.altura === 'number' && isFinite(data.altura)) {
+          paranaState.altura = data.altura;
+          paranaState.alerta = typeof data.alerta === 'number' ? data.alerta : 3.5;
+          paranaState.evacuacion = typeof data.evacuacion === 'number' ? data.evacuacion : 4.0;
+          paranaState.estado = data.estado || (data.altura >= 4.0 ? 'Evacuación' : data.altura >= 3.5 ? 'Alerta' : 'Normal');
+          paranaState.fecha = data.fecha || paranaState.fecha;
+          paranaState.fuente = data.fuente || 'Prefectura Naval Argentina';
+          renderParanaWidget();
+        }
+      } catch (_) {
+        // Keep latest verified Prefectura Naval fallback reading rendered in HTML
+      }
+    }
+
     function copyCode(code) {
       if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
-      showToast('Código copiado: ' + code + ' · Mencionalo por WhatsApp al prestador');
+      showToast('Código copiado: ' + code + ' · Mencionalo al consultar tu estadía o consumo');
     }
 
     function toggleChat() {
       const box = document.getElementById('chatBox');
-      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+      const fab = document.getElementById('chatFab');
+      const isOpen = box.style.display === 'block';
+      box.style.display = isOpen ? 'none' : 'block';
+      if (fab) fab.setAttribute('aria-expanded', String(!isOpen));
+      if (!isOpen) {
+        setTimeout(() => {
+          const inp = document.getElementById('chatInput');
+          if (inp) inp.focus();
+        }, 50);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const box = document.getElementById('chatBox');
+        if (box && box.style.display === 'block') toggleChat();
+      }
+    });
+
+    function askQuick(question) {
+      const inp = document.getElementById('chatInput');
+      if (!inp) return;
+      inp.value = question;
+      sendChat();
+    }
+
+    function appendBotMessage(text, link) {
+      const body = document.getElementById('chatBody');
+      const botMsg = document.createElement('div');
+      botMsg.className = 'msg-bot';
+      botMsg.textContent = text;
+      if (link && link.href && link.label) {
+        botMsg.appendChild(document.createTextNode(' '));
+        const a = document.createElement('a');
+        a.href = link.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = link.label;
+        botMsg.appendChild(a);
+      }
+      body.appendChild(botMsg);
+      body.scrollTop = body.scrollHeight;
     }
 
     function sendChat() {
@@ -1604,31 +1804,42 @@
       userMsg.className = 'msg-user';
       userMsg.textContent = txt;
       body.appendChild(userMsg);
+      body.scrollTop = body.scrollHeight;
       inp.value = '';
-      const q = txt.toLowerCase();
-      let reply = "Podés filtrar alojamientos, gastronomía y actividades arriba, explorar los 11 sitios históricos o seguirnos en Instagram (@ramalloesbienestar).";
-      if (q.includes('dormir') || q.includes('cabaña') || q.includes('hotel') || q.includes('posada')) {
-        reply = "Tenés cabañas destacadas en Costanera y El Paraíso, además de Posada Los Ángelos y Hotel Costanera, todas con WhatsApp directo.";
-      } else if (q.includes('llegar') || q.includes('ruta') || q.includes('distancia')) {
-        reply = "Ramallo está sobre Ruta Nacional 9 (Km 200): a unas 2 horas desde Buenos Aires y 1 hora desde Rosario.";
-      } else if (q.includes('comer') || q.includes('pescado') || q.includes('parrilla')) {
-        reply = "Sobre la Costanera encontrás parrillas especializadas en boga y dorado al río, y en El Paraíso almacenes de campo tradicionales.";
-      } else if (q.includes('patrimonio') || q.includes('museo') || q.includes('historia')) {
-        reply = "En la sección Patrimonio QR podés recorrer los 11 sitios históricos (Museo Rabagliati, Estancia La Rivera, Paso del Tonelero, El Galpón del Flaco y más).";
+
+      const q = normalizeText(txt);
+      let reply = "Podés filtrar alojamientos (con consulta directa por Instagram), gastronomía y actividades arriba, consultar la altura del río Paraná, o escuchar los 11 relatos históricos en Patrimonio QR.";
+      let link = null;
+
+      if (q.includes('hola') || q.includes('buenas') || q.includes('buen dia') || q.includes('buenas tardes')) {
+        reply = "¡Hola! Soy el Asistente Ramallo. Te ayudo con alojamientos, altura del río Paraná, cómo llegar en Google Maps, playas, gastronomía y relatos de patrimonio. ¿Qué necesitás saber?";
+      } else if (q.includes('dormir') || q.includes('aloj') || q.includes('cabana') || q.includes('hotel') || q.includes('posada') || q.includes('resort') || q.includes('holistico')) {
+        reply = "Tenés opciones en Costanera, Ramallo Centro y El Paraíso: Río Holístico, Cabañas Costa de Ramallo, Camberland Ramallo Resort & Spa, Posada Los Ángelos y Alojamiento Rural El Paraíso. Todas incluyen mapa y consulta directa por Instagram:";
+        link = { href: SOCIAL_CONFIG.mainInstagramUrl, label: "@ramalloesbienestar ↗" };
+      } else if (q.includes('llegar') || q.includes('ruta') || q.includes('distancia') || q.includes('mapa') || q.includes('ubicacion') || q.includes('como ir')) {
+        reply = "Ramallo está sobre Ruta Nacional 9 (Km 200), a unas 2 horas desde Buenos Aires y 1 hora desde Rosario. Podés abrir la ruta directo en:";
+        link = { href: "https://www.google.com/maps/dir/?api=1&destination=Ramallo,+Provincia+de+Buenos+Aires,+Argentina", label: "Google Maps ↗" };
+      } else if (q.includes('rio') || q.includes('parana') || q.includes('altura') || q.includes('prefectura') || q.includes('crecida') || q.includes('alerta') || q.includes('playa')) {
+        reply = `En Puerto Ramallo el río Paraná registra ${formatAlturaAr(paranaState.altura)} m (${paranaState.estado} · ref. alerta ${formatAlturaAr(paranaState.alerta)} m / evacuación ${formatAlturaAr(paranaState.evacuacion)} m, ${paranaState.fecha}). Para playas y Costanera revisá el parte actualizado en:`;
+        link = { href: paranaState.sourceUrl, label: "Prefectura Naval Argentina ↗" };
+      } else if (q.includes('comer') || q.includes('pescado') || q.includes('parrilla') || q.includes('gastronomia') || q.includes('almacen')) {
+        reply = "Sobre la Costanera encontrás parrillas con boga despinada y dorado al río, y en El Paraíso almacenes de campo tradicionales con picadas y empanadas criollas.";
+      } else if (q.includes('patrimonio') || q.includes('museo') || q.includes('historia') || q.includes('relato') || q.includes('audio') || q.includes('escuchar') || q.includes('qr')) {
+        reply = "En la sección Patrimonio QR podés recorrer los 11 sitios históricos (Museo Rabagliati, Estancia La Rivera, Castillo de Obligado, Paso del Tonelero, El Galpón del Flaco y más) y escuchar cada relato con la voz oficial de Ramallo Turismo en ES, EN y PT.";
+      } else if (q.includes('cupon') || q.includes('descuento') || q.includes('beneficio') || q.includes('promo')) {
+        reply = "En la Cuponera de Beneficios tenés 15% OFF entre semana (RAMALLO15), Late Check-Out los domingos (DOMINGORAMALLO) y 2x1 en meriendas ribereñas (MERIENDA2X1).";
       } else if (q.includes('redes') || q.includes('instagram') || q.includes('bienestar') || q.includes('reel')) {
-        reply = "En la sección Ramallo es Bienestar tenés acceso directo a nuestro Instagram oficial @ramalloesbienestar con Reels de playas, gastronomía y agenda en vivo.";
+        reply = "Seguinos en nuestro Instagram oficial para ver Reels de playas, alojamientos y agenda de fin de semana:";
+        link = { href: SOCIAL_CONFIG.mainInstagramUrl, label: "@ramalloesbienestar ↗" };
       }
-      setTimeout(() => {
-        const botMsg = document.createElement('div');
-        botMsg.className = 'msg-bot';
-        botMsg.textContent = reply;
-        body.appendChild(botMsg);
-        body.scrollTop = body.scrollHeight;
-      }, 250);
+
+      setTimeout(() => appendBotMessage(reply, link), 180);
     }
 
     renderPlaces();
     renderSocial();
+    renderParanaWidget();
+    loadParanaHeight();
     const initialSiteParam = parseInt(new URLSearchParams(window.location.search).get('sitio'), 10);
     if (initialSiteParam && sitios.some(s => s.id === initialSiteParam)) {
       selectSite(initialSiteParam);
