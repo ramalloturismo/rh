@@ -1234,7 +1234,8 @@
       <img src="assets/logo-ramallo-bienestar.png" alt="Ramallo Turismo — Es Bienestar · ramalloturismo.com" class="brand-logo">
     </a>
     <nav aria-label="Navegación principal">
-      <a href="#explorar">Alojamiento y Gastronomía</a>
+      <a href="#alojamientos">Alojamientos</a>
+      <a href="#gastronomia">Gastronomía</a>
       <a href="#eventos">Eventos</a>
       <a href="#rutas">Itinerarios y Rutas</a>
       <a href="#redes" class="nav-bienestar">Ramallo es Bienestar</a>
@@ -1249,8 +1250,8 @@
     <h1>Ramallo, naturaleza, playas y buena mesa</h1>
     <p>Barrancas sobre el Paraná, islas, historia y descanso rural. Consultá alojamientos directo por Instagram (@ramalloesbienestar) y prestadores locales sin intermediarios.</p>
     <div class="hero-search">
-      <input type="text" id="heroInput" placeholder="Buscá cabañas, parrillas, playas, El Paraíso o museos..." onkeyup="renderPlaces()">
-      <button onclick="document.getElementById('explorar').scrollIntoView()">Buscar</button>
+      <input type="text" id="heroInput" placeholder="Buscá Portofino, El Destino, Yvyra, Iruya, parrillas o El Paraíso..." onkeyup="renderPlaces()">
+      <button onclick="document.getElementById('alojamientos').scrollIntoView()">Buscar</button>
     </div>
   </section>
 
@@ -1287,31 +1288,51 @@
 
   <main class="container">
 
-    <!-- Explorador de Prestadores -->
-    <div class="sec-head" id="explorar">
+    <!-- Sección Alojamientos (Separada de Gastronomía) -->
+    <div class="sec-head" id="alojamientos">
       <div>
-        <h2>Dónde dormir, qué comer y qué hacer</h2>
-        <p>Alojamientos con ubicación en Google Maps y consulta directa por Instagram (@ramalloesbienestar), sin registros obligatorios.</p>
+        <h2>Alojamientos en Ramallo</h2>
+        <p>Cabañas, posadas boutique, resorts y descanso rural con ubicación en Google Maps y consulta directa por Instagram (@ramalloesbienestar).</p>
+      </div>
+      <div class="events-header-meta">
+        <span class="badge-avail" id="alojamientosCountBadge" style="font-size:0.8rem; padding:5px 11px;">9 alojamientos</span>
       </div>
     </div>
 
     <div class="filters-bar">
-      <div class="filters">
-        <button class="pill active" onclick="filterPlaces('all', this)">Todos</button>
-        <button class="pill" onclick="filterPlaces('Alojamiento', this)">Alojamiento</button>
-        <button class="pill" onclick="filterPlaces('Gastronomía', this)">Gastronomía</button>
-        <button class="pill" onclick="filterPlaces('Actividades', this)">Actividades y Río</button>
+      <div class="filters" id="alojamientoFilters">
+        <button type="button" class="pill active" onclick="filterAlojamientosZone('all', this)">Todas las zonas</button>
+        <button type="button" class="pill" onclick="filterAlojamientosZone('Costanera', this)">Costanera</button>
+        <button type="button" class="pill" onclick="filterAlojamientosZone('Ramallo Centro', this)">Ramallo Centro</button>
+        <button type="button" class="pill" onclick="filterAlojamientosZone('El Paraíso', this)">El Paraíso</button>
       </div>
-      <select id="zoneSelect" class="zone-select" onchange="renderPlaces()">
+    </div>
+
+    <div class="grid-3" id="alojamientosGrid"></div>
+
+    <!-- Sección Gastronomía y Actividades (Separada de Alojamientos) -->
+    <div class="sec-head" id="gastronomia">
+      <div>
+        <h2>Gastronomía y Actividades</h2>
+        <p>Parrillas frente al río Paraná, pescados regionales, almacenes de campo en El Paraíso y excursiones náuticas.</p>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <div class="filters" id="gastroFilters">
+        <button type="button" class="pill active" onclick="filterGastronomia('all', this)">Todo</button>
+        <button type="button" class="pill" onclick="filterGastronomia('Gastronomía', this)">Gastronomía</button>
+        <button type="button" class="pill" onclick="filterGastronomia('Actividades', this)">Actividades y Río</button>
+      </div>
+      <select id="gastroZoneSelect" class="zone-select" onchange="renderGastronomia()">
         <option value="all">Todas las zonas</option>
         <option value="Costanera">Costanera</option>
         <option value="El Paraíso">El Paraíso</option>
         <option value="Ramallo Centro">Ramallo Centro</option>
-        <option value="Villa Ramallo">Villa Ramallo</option>
       </select>
     </div>
 
-    <div class="grid-3" id="placesGrid"></div>
+    <div class="grid-3" id="gastronomiaGrid"></div>
 
     <!-- Sección Eventos (Actualizada en vivo, sin eventos vencidos) -->
     <div class="sec-head" id="eventos">
@@ -1563,7 +1584,8 @@
         Guía de alojamientos, gastronomía, escapadas, rutas, patrimonio y comunidad <strong>Ramallo es Bienestar</strong> (<a href="https://www.instagram.com/ramalloesbienestar/" target="_blank" rel="noopener noreferrer" style="color:#fde68a; text-decoration:none; font-weight:700;">@ramalloesbienestar</a>).
       </div>
       <div class="footer-links" id="footerSocialLinks">
-        <a href="#explorar">Alojamiento y Gastronomía</a>
+        <a href="#alojamientos">Alojamientos</a>
+        <a href="#gastronomia">Gastronomía</a>
         <a href="#eventos">Eventos</a>
         <a href="#rutas">Rutas Temáticas</a>
         <a href="#redes">Ramallo es Bienestar</a>
@@ -1666,12 +1688,60 @@
         instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
       },
       {
+        nombre: "Portofino Cabañas y Restó",
+        cat: "Alojamiento",
+        zona: "Costanera",
+        direccion: "Paseo Ribereño, Complejo Viva el Río, B2915 Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Portofino+cabanas+y+resto+Paseo+Ribereno+Ramallo+Buenos+Aires",
+        destacado: true,
+        disp: "Disponible este finde",
+        desc: "Complejo de cabañas frente al río Paraná sobre el Paseo Ribereño, con pileta, restaurante y bar propios, jardín parquizado y opción all inclusive.",
+        amenities: "Frente al Paraná · Pileta · Restaurante y bar · Jardín · Wi-Fi · Estacionamiento gratuito",
+        instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
+      },
+      {
+        nombre: "El Destino — Posada Boutique & Spa",
+        cat: "Alojamiento",
+        zona: "Costanera",
+        direccion: "Paseo Ribereño, Complejo Viva el Río, B2915 Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=El+Destino+Posada+Paseo+Ribereno+Ramallo+Buenos+Aires",
+        destacado: true,
+        disp: "Disponible este finde",
+        desc: "Posada boutique y cabañas inmersas en entorno verde frente al río Paraná, con piscina, spa, desayuno y propuesta de descanso exclusivo.",
+        amenities: "Frente al río · Pileta y spa · Desayuno · Parque · Wi-Fi · Aire acondicionado",
+        instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
+      },
+      {
+        nombre: "Cabañas del Yvyra",
+        cat: "Alojamiento",
+        zona: "Costanera",
+        direccion: "Av. 24 de Octubre y el Río (Costanera), B2915 Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cabanas+del+Yvyra+Ramallo+Buenos+Aires",
+        destacado: false,
+        disp: "Disponible este finde",
+        desc: "Complejo de cabañas junto al río Paraná con acceso a la playa, pileta y parrillas, equipadas con anafe, vajilla, frigobar, ropa blanca y cochera privada.",
+        amenities: "Junto al río · Acceso a playa · Pileta · Parrillas · Aire frío/calor · Wi-Fi · Cochera privada",
+        instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
+      },
+      {
+        nombre: "Cabañas de Iruya",
+        cat: "Alojamiento",
+        zona: "Costanera",
+        direccion: "Zona Costanera / Ribera del Paraná, B2915 Ramallo, Prov. de Buenos Aires",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cabanas+de+Iruya+Ramallo+Buenos+Aires",
+        destacado: false,
+        disp: "Unidades disponibles",
+        desc: "Cabañas equipadas para escapadas de descanso en Ramallo, rodeadas de tranquilidad, naturaleza y rápida cercanía a las playas del Paraná.",
+        amenities: "Parque · Parrilla · Aire acondicionado · Wi-Fi · Estacionamiento · Ropa blanca",
+        instagramUrl: "https://www.instagram.com/ramalloesbienestar/"
+      },
+      {
         nombre: "Cabañas Costa de Ramallo",
         cat: "Alojamiento",
         zona: "Costanera",
         direccion: "Av. Costanera Rafael Obligado, B2915 Ramallo, Prov. de Buenos Aires",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Costanera+Rafael+Obligado+Ramallo+Buenos+Aires",
-        destacado: true,
+        destacado: false,
         disp: "Disponible este finde",
         desc: "Complejo de cabañas sobre la Costanera frente al río Paraná, con parque arbolado, parrillas individuales y acceso directo a las playas municipales.",
         amenities: "Frente al río · Parque · Parrilla individual · Wi-Fi · Estacionamiento · Aire acondicionado",
@@ -1989,26 +2059,18 @@
       return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
 
-    function renderPlaces() {
-      const q = normalizeText(document.getElementById('heroInput').value.trim());
-      const z = document.getElementById('zoneSelect').value;
-      const grid = document.getElementById('placesGrid');
-      const filtered = lugares.filter(l => {
-        const matchCat = currentCat === 'all' || l.cat === currentCat;
-        const matchZone = z === 'all' || l.zona === z;
-        const haystack = normalizeText(`${l.nombre} ${l.desc} ${l.zona} ${l.direccion || ''} ${l.amenities}`);
-        const matchQ = !q || haystack.includes(q);
-        return matchCat && matchZone && matchQ;
-      });
-      grid.innerHTML = filtered.map(l => {
-        const isLodging = l.cat === 'Alojamiento' || Boolean(l.instagramUrl);
-        const primaryBtn = isLodging
-          ? `<a href="${l.instagramUrl || SOCIAL_CONFIG.mainInstagramUrl}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ig" aria-label="Consultar ${l.nombre} por Instagram">${IG_ICON_SVG} Consultar por Instagram</a>`
-          : `<a href="https://wa.me/${l.wa}?text=Hola!%20Los%20vi%20en%20ramalloturismo.com%20y%20quiero%20consultar%20disponibilidad%20en%20${encodeURIComponent(l.nombre)}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Consultar por WhatsApp</a>`;
-        const mapBtn = l.mapsUrl
-          ? `<a href="${l.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-map" title="Ver ubicación en Google Maps" aria-label="Ver ${l.nombre} en Google Maps">🗺️ Mapa</a>`
-          : '';
-        return `
+    let currentAlojZone = 'all';
+    let currentGastroCat = 'all';
+
+    function renderCardHtml(l) {
+      const isLodging = l.cat === 'Alojamiento' || Boolean(l.instagramUrl);
+      const primaryBtn = isLodging
+        ? `<a href="${l.instagramUrl || SOCIAL_CONFIG.mainInstagramUrl}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ig" aria-label="Consultar ${l.nombre} por Instagram">${IG_ICON_SVG} Consultar por Instagram</a>`
+        : `<a href="https://wa.me/${l.wa}?text=Hola!%20Los%20vi%20en%20ramalloturismo.com%20y%20quiero%20consultar%20disponibilidad%20en%20${encodeURIComponent(l.nombre)}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Consultar por WhatsApp</a>`;
+      const mapBtn = l.mapsUrl
+        ? `<a href="${l.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-map" title="Ver ubicación en Google Maps" aria-label="Ver ${l.nombre} en Google Maps">🗺️ Mapa</a>`
+        : '';
+      return `
         <article class="card ${l.destacado ? 'featured-card' : ''}">
           <div>
             <div class="badges-row">
@@ -2028,14 +2090,73 @@
           </div>
         </article>
       `;
-      }).join('');
     }
 
-    function filterPlaces(cat, btn) {
-      currentCat = cat;
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderPlaces();
+    function renderAlojamientos() {
+      const q = normalizeText(document.getElementById('heroInput').value.trim());
+      const grid = document.getElementById('alojamientosGrid');
+      const countBadge = document.getElementById('alojamientosCountBadge');
+      if (!grid) return;
+
+      const filtered = lugares.filter(l => {
+        if (l.cat !== 'Alojamiento') return false;
+        const matchZone = currentAlojZone === 'all' || l.zona === currentAlojZone;
+        const haystack = normalizeText(`${l.nombre} ${l.desc} ${l.zona} ${l.direccion || ''} ${l.amenities}`);
+        const matchQ = !q || haystack.includes(q);
+        return matchZone && matchQ;
+      });
+
+      if (countBadge) {
+        countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'alojamiento' : 'alojamientos'}`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="events-empty">No encontramos alojamientos con ese filtro. Probá seleccionando <strong>Todas las zonas</strong> o limpiando la búsqueda.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(renderCardHtml).join('');
+    }
+
+    function renderGastronomia() {
+      const q = normalizeText(document.getElementById('heroInput').value.trim());
+      const zEl = document.getElementById('gastroZoneSelect');
+      const z = zEl ? zEl.value : 'all';
+      const grid = document.getElementById('gastronomiaGrid');
+      if (!grid) return;
+
+      const filtered = lugares.filter(l => {
+        if (l.cat === 'Alojamiento') return false;
+        const matchCat = currentGastroCat === 'all' || l.cat === currentGastroCat;
+        const matchZone = z === 'all' || l.zona === z;
+        const haystack = normalizeText(`${l.nombre} ${l.desc} ${l.zona} ${l.direccion || ''} ${l.amenities}`);
+        const matchQ = !q || haystack.includes(q);
+        return matchCat && matchZone && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="events-empty">No encontramos propuestas gastronómicas o actividades con ese filtro.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(renderCardHtml).join('');
+    }
+
+    function renderPlaces() {
+      renderAlojamientos();
+      renderGastronomia();
+    }
+
+    function filterAlojamientosZone(zona, btn) {
+      currentAlojZone = zona;
+      document.querySelectorAll('#alojamientoFilters .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAlojamientos();
+    }
+
+    function filterGastronomia(cat, btn) {
+      currentGastroCat = cat;
+      document.querySelectorAll('#gastroFilters .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGastronomia();
     }
 
     function getSiteEmbedUrl(s) {
@@ -2684,8 +2805,8 @@
           reply = "Revisá la sección Eventos para ver las próximas actividades actualizadas en Ramallo y novedades diarias en:";
         }
         link = { href: SOCIAL_CONFIG.mainInstagramUrl, label: "@ramalloesbienestar ↗" };
-      } else if (q.includes('dormir') || q.includes('aloj') || q.includes('cabana') || q.includes('hotel') || q.includes('posada') || q.includes('resort') || q.includes('holistico')) {
-        reply = "Tenés opciones en Costanera, Ramallo Centro y El Paraíso: Río Holístico, Cabañas Costa de Ramallo, Camberland Ramallo Resort & Spa, Posada Los Ángelos y Alojamiento Rural El Paraíso. Todas incluyen mapa y consulta directa por Instagram:";
+      } else if (q.includes('dormir') || q.includes('aloj') || q.includes('cabana') || q.includes('hotel') || q.includes('posada') || q.includes('resort') || q.includes('holistico') || q.includes('portofino') || q.includes('destino') || q.includes('yvyra') || q.includes('vivira') || q.includes('iruya')) {
+        reply = "En la sección Alojamientos tenés 9 opciones con mapa y consulta directa por Instagram: Río Holístico, Portofino Cabañas y Restó, El Destino Posada Boutique & Spa, Cabañas del Yvyra, Cabañas de Iruya, Cabañas Costa de Ramallo, Camberland Ramallo Resort & Spa, Posada Los Ángelos y Alojamiento Rural El Paraíso:";
         link = { href: SOCIAL_CONFIG.mainInstagramUrl, label: "@ramalloesbienestar ↗" };
       } else if (q.includes('llegar') || q.includes('ruta') || q.includes('distancia') || q.includes('mapa') || q.includes('ubicacion') || q.includes('como ir')) {
         reply = "Ramallo está sobre Ruta Nacional 9 (Km 200), a unas 2 horas desde Buenos Aires y 1 hora desde Rosario. Podés abrir la ruta directo en:";
