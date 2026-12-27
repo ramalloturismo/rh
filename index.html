@@ -302,6 +302,182 @@
     .btn-map:hover { background: var(--teal-soft); border-color: var(--primary); }
     .btn-outline { background: #f1f5f9; color: var(--primary); }
 
+    /* Sección Eventos (Actualizada en vivo con vencimiento automático) */
+    .events-header-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .events-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .events-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      flex-shrink: 0;
+    }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .event-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .event-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 76, 92, 0.09);
+      border-color: #cbd5e1;
+    }
+    .event-card.is-soon {
+      border-top: 3px solid var(--accent);
+    }
+    .event-top-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .event-date-box {
+      min-width: 62px;
+      padding: 7px 8px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--teal-soft) 0%, #ffffff 100%);
+      border: 1px solid #b6e3ec;
+      text-align: center;
+      flex-shrink: 0;
+      line-height: 1.1;
+    }
+    .event-date-day {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+    }
+    .event-date-mon {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-teal);
+      margin-top: 2px;
+    }
+    .event-head-copy { min-width: 0; flex: 1; }
+    .event-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .event-countdown {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .event-countdown.today { background: #dcfce7; color: #166534; }
+    .event-countdown.soon { background: #fef3c7; color: #92400e; }
+    .event-countdown.upcoming { background: #e0f2fe; color: #075985; }
+    .event-card h3 {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+      line-height: 1.28;
+      margin-bottom: 4px;
+    }
+    .event-date-full {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-teal);
+    }
+    .event-desc {
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.48;
+    }
+    .event-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.81rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .event-meta-list strong { color: var(--text); font-weight: 700; }
+    .event-source-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .event-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .events-foot-note {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .events-foot-note a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .events-foot-note a:hover { text-decoration: underline; }
+    .events-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
     /* Itinerarios & Rutas */
     .route-card {
       background: var(--card);
@@ -1059,6 +1235,7 @@
     </a>
     <nav aria-label="Navegación principal">
       <a href="#explorar">Alojamiento y Gastronomía</a>
+      <a href="#eventos">Eventos</a>
       <a href="#rutas">Itinerarios y Rutas</a>
       <a href="#redes" class="nav-bienestar">Ramallo es Bienestar</a>
       <a href="#patrimonio">Patrimonio QR</a>
@@ -1097,14 +1274,15 @@
         <span class="widget-action" id="paranaSourceAction">⚓ Prefectura Naval Argentina ↗</span>
       </div>
     </a>
-    <div class="widget-card">
+    <a class="widget-card" id="eventosWidgetCard" href="#eventos" aria-label="Ver próximos eventos en Ramallo">
       <div class="widget-icon">📅</div>
       <div>
-        <div class="widget-label">Agenda Fin de Semana</div>
-        <div class="widget-val">Paseo Costero y Artesanos</div>
-        <div class="widget-sub">Feria ribereña, gastronomía y música</div>
+        <div class="widget-label">Próximo Evento en Ramallo</div>
+        <div class="widget-val" id="nextEventVal">Cargando agenda en vivo...</div>
+        <div class="widget-sub" id="nextEventSub">Solo eventos vigentes y próximos</div>
+        <span class="widget-action">📅 Ver sección Eventos ↓</span>
       </div>
-    </div>
+    </a>
   </div>
 
   <main class="container">
@@ -1134,6 +1312,37 @@
     </div>
 
     <div class="grid-3" id="placesGrid"></div>
+
+    <!-- Sección Eventos (Actualizada en vivo, sin eventos vencidos) -->
+    <div class="sec-head" id="eventos">
+      <div>
+        <h2>Eventos en Ramallo</h2>
+        <p>Agenda siempre actualizada con los próximos recitales, ferias, fiestas populares, deportes y actividades en el partido.</p>
+      </div>
+      <div class="events-header-meta">
+        <span class="events-live-pill" id="eventsLivePill">
+          <span class="events-live-dot" aria-hidden="true"></span>
+          <span id="eventsLiveText">Actualizando agenda en vivo...</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <div class="filters" id="eventFilters">
+        <button type="button" class="pill active" onclick="filterEvents('all', this)">Todos los próximos</button>
+        <button type="button" class="pill" onclick="filterEvents('Cultura y Fiestas', this)">Cultura y Fiestas</button>
+        <button type="button" class="pill" onclick="filterEvents('Ferias y Costanera', this)">Ferias y Costanera</button>
+        <button type="button" class="pill" onclick="filterEvents('Deportes y Río', this)">Deportes y Río</button>
+        <button type="button" class="pill" onclick="filterEvents('Regional y Agro', this)">Regional y Agro</button>
+      </div>
+    </div>
+
+    <div class="events-grid" id="eventsGrid"></div>
+
+    <div class="events-foot-note">
+      <span id="eventsSourceNote">🔄 Agenda con vencimiento automático (hora Argentina): las actividades que ya pasaron se eliminan automáticamente.</span>
+      <a href="https://www.instagram.com/ramalloesbienestar/" target="_blank" rel="noopener noreferrer">¿Organizás un evento en Ramallo? Envialo por @ramalloesbienestar ↗</a>
+    </div>
 
     <!-- Itinerarios y Rutas Temáticas -->
     <div class="sec-head" id="rutas">
@@ -1355,6 +1564,7 @@
       </div>
       <div class="footer-links" id="footerSocialLinks">
         <a href="#explorar">Alojamiento y Gastronomía</a>
+        <a href="#eventos">Eventos</a>
         <a href="#rutas">Rutas Temáticas</a>
         <a href="#redes">Ramallo es Bienestar</a>
         <a href="#patrimonio">Patrimonio QR</a>
@@ -1373,9 +1583,10 @@
       <button type="button" aria-label="Cerrar asistente" style="background:none;border:none;color:#fff;font-size:1rem;cursor:pointer;" onclick="toggleChat()">✕</button>
     </div>
     <div class="chat-body" id="chatBody">
-      <div class="msg-bot">¡Hola! Consultame sobre alojamientos, altura del río Paraná (Prefectura Naval), cómo llegar por Google Maps, playas, gastronomía o los relatos con audio-guía de Ramallo.</div>
+      <div class="msg-bot">¡Hola! Consultame sobre próximos eventos en Ramallo, alojamientos, altura del río Paraná (Prefectura Naval), cómo llegar por Google Maps, playas o los relatos con audio-guía.</div>
     </div>
     <div class="chat-quick-row">
+      <button type="button" class="chat-chip" onclick="askQuick('¿Qué eventos próximos hay en Ramallo?')">📅 Eventos</button>
       <button type="button" class="chat-chip" onclick="askQuick('¿Dónde me puedo alojar?')">🏨 Alojamientos</button>
       <button type="button" class="chat-chip" onclick="askQuick('¿Cuál es la altura del río Paraná?')">🌊 Río Paraná</button>
       <button type="button" class="chat-chip" onclick="askQuick('¿Cómo llegar a Ramallo?')">🗺️ Cómo llegar</button>
@@ -2126,6 +2337,326 @@
       body.scrollTop = body.scrollHeight;
     }
 
+    // 3. AGENDA DE EVENTOS EN RAMALLO (En vivo vía /api/eventos + vencimiento automático hora Argentina)
+    const AR_EVENT_TZ = 'America/Argentina/Buenos_Aires';
+    const MESES_CORTO = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+    const MESES_LARGO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const DIAS_SEMANA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+    let currentEventCat = 'all';
+    let eventosState = {
+      today: '',
+      live: false,
+      sources: ['Calendario Ramallo Turismo'],
+      eventos: []
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getArgentinaTodayIso() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: AR_EVENT_TZ,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const y = parts.find(p => p.type === 'year').value;
+      const m = parts.find(p => p.type === 'month').value;
+      const d = parts.find(p => p.type === 'day').value;
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysToIso(iso, delta) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + delta));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function diffDaysIso(fromIso, toIso) {
+      const [y1, m1, d1] = fromIso.split('-').map(Number);
+      const [y2, m2, d2] = toIso.split('-').map(Number);
+      return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+    }
+
+    function formatEventDateParts(ev) {
+      const [y1, m1, d1] = ev.fechaInicio.split('-').map(Number);
+      const endIso = ev.fechaFin || ev.fechaInicio;
+      const [y2, m2, d2] = endIso.split('-').map(Number);
+      const dt1 = new Date(Date.UTC(y1, m1 - 1, d1));
+      const dayName = DIAS_SEMANA[dt1.getUTCDay()];
+      const dayBox = ev.fechaInicio === endIso
+        ? String(d1).padStart(2, '0')
+        : (m1 === m2 ? `${d1}–${d2}` : `${d1}/${m1}`);
+      const monBox = MESES_CORTO[m1 - 1] || '';
+
+      let fullLabel = `${dayName.charAt(0).toUpperCase() + dayName.slice(1)} ${d1} de ${MESES_LARGO[m1 - 1]} ${y1}`;
+      if (endIso !== ev.fechaInicio) {
+        if (m1 === m2 && y1 === y2) {
+          fullLabel = `Del ${d1} al ${d2} de ${MESES_LARGO[m1 - 1]} ${y1}`;
+        } else {
+          fullLabel = `Del ${d1} de ${MESES_LARGO[m1 - 1]} al ${d2} de ${MESES_LARGO[m2 - 1]} ${y2}`;
+        }
+      }
+      return { dayBox, monBox, fullLabel };
+    }
+
+    function getCountdownMeta(ev, todayIso) {
+      const endIso = ev.fechaFin || ev.fechaInicio;
+      if (ev.fechaInicio <= todayIso && endIso >= todayIso) {
+        return { label: ev.fechaInicio === endIso ? 'Hoy' : 'En curso ahora', cls: 'today', isSoon: true };
+      }
+      const delta = diffDaysIso(todayIso, ev.fechaInicio);
+      if (delta === 1) return { label: 'Mañana', cls: 'soon', isSoon: true };
+      if (delta <= 7) return { label: `En ${delta} días`, cls: 'soon', isSoon: true };
+      if (delta <= 30) return { label: `En ${delta} días`, cls: 'upcoming', isSoon: false };
+      return { label: 'Próximamente', cls: 'upcoming', isSoon: false };
+    }
+
+    function buildClientFallbackEvents(todayIso) {
+      const [year, month] = todayIso.split('-').map(Number);
+      const [y0, m0, d0] = todayIso.split('-').map(Number);
+      const dow = new Date(Date.UTC(y0, m0 - 1, d0)).getUTCDay();
+      const daysUntilSat = dow === 6 ? 0 : dow === 0 ? -1 : 6 - dow;
+      const satIso = addDaysToIso(todayIso, daysUntilSat);
+      const sunIso = addDaysToIso(satIso, 1);
+      const feriaStart = dow === 0 ? todayIso : satIso;
+
+      const list = [
+        {
+          id: 'fb-clubes-2026-12-30',
+          titulo: 'Encuentro de clubes de barrio',
+          categoria: 'Deportes y Río',
+          fechaInicio: '2026-12-30',
+          fechaFin: '2026-12-30',
+          horario: '09:00 hs',
+          lugar: 'Polideportivo Municipal de Ramallo',
+          acceso: 'Entrada libre y gratuita',
+          descripcion: 'Jornada deportiva y recreativa con exhibiciones y juegos organizados por los clubes del partido de Ramallo.',
+          fuente: 'Municipalidad de Ramallo',
+          url: 'https://www.ramallo.gob.ar/agenda/encuentro-clubes',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Polideportivo+Municipal+de+Ramallo+Buenos+Aires',
+          tipo: 'en-vivo'
+        },
+        {
+          id: `fb-feria-${feriaStart}`,
+          titulo: 'Paseo de Artesanos y Emprendedores en Costanera',
+          categoria: 'Ferias y Costanera',
+          fechaInicio: feriaStart,
+          fechaFin: sunIso,
+          horario: '16:00 a 21:00 hs',
+          lugar: 'Paseo Viva el Río Leandro Mansilla, Costanera de Ramallo',
+          acceso: 'Entrada libre y gratuita',
+          descripcion: 'Todos los fines de semana frente al Paraná: feria de artesanos locales, productos regionales y gastronomía costera.',
+          fuente: 'Agenda Semanal · Ramallo Turismo',
+          url: SOCIAL_CONFIG.mainInstagramUrl,
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Paseo+Viva+el+Rio+Leandro+Mansilla+Ramallo+Buenos+Aires',
+          tipo: 'recurrente'
+        },
+        {
+          id: 'fb-carnaval-2027',
+          titulo: 'Finde Largo de Carnaval en la Costanera',
+          categoria: 'Cultura y Fiestas',
+          fechaInicio: '2027-02-06',
+          fechaFin: '2027-02-09',
+          horario: 'Desde las 17:00 hs',
+          lugar: 'Paseo Viva el Río Leandro Mansilla y Costanera, Ramallo',
+          acceso: 'Acceso libre en espacios públicos',
+          descripcion: 'Fin de semana largo oficial de Carnaval frente al Paraná: playas, música en vivo, paseo de artesanos y paradores gastronómicos.',
+          fuente: 'Calendario Oficial · Ramallo Turismo',
+          url: SOCIAL_CONFIG.mainInstagramUrl,
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Paseo+Viva+el+Rio+Leandro+Mansilla+Ramallo+Buenos+Aires',
+          tipo: 'calendario'
+        },
+        {
+          id: 'fb-expoagro-2027',
+          titulo: 'Expoagro 2027 — Edición YPF Agro',
+          categoria: 'Regional y Agro',
+          fechaInicio: '2027-03-09',
+          fechaFin: '2027-03-12',
+          horario: '08:30 a 18:30 hs',
+          lugar: 'Predio Ferial y Autódromo de San Nicolás (a 15 min de Ramallo por RN 9)',
+          acceso: 'Entradas en expoagro.com.ar',
+          descripcion: 'La muestra agroindustrial más grande de la región con más de 700 expositores. Reservá alojamiento en Ramallo con anticipación.',
+          fuente: 'Expoagro Oficial',
+          url: 'https://www.expoagro.com.ar/evento/expoagro-2027/',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Predio+Ferial+y+Autodromo+San+Nicolas+Buenos+Aires',
+          tipo: 'confirmado'
+        }
+      ];
+
+      if (month === 12 || month <= 3) {
+        const endY = month === 12 ? year + 1 : year;
+        list.push({
+          id: `fb-verano-${endY}`,
+          titulo: `Temporada de Playas y Paradores · Verano ${endY}`,
+          categoria: 'Ferias y Costanera',
+          fechaInicio: todayIso,
+          fechaFin: `${endY}-03-31`,
+          horario: 'Todos los días · 09:00 a 20:00 hs',
+          lugar: 'Playas Municipales y Paradores de Costanera, Ramallo',
+          acceso: 'Playas públicas gratuitas',
+          descripcion: 'Playas de arena sobre el río Paraná, bajadas náuticas, cruces a islas y paradores costeros durante toda la temporada.',
+          fuente: 'Temporada Oficial · Ramallo Turismo',
+          url: SOCIAL_CONFIG.mainInstagramUrl,
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Playa+Publica+Costanera+Ramallo+Buenos+Aires',
+          tipo: 'temporada'
+        });
+      }
+
+      return list;
+    }
+
+    function filterActiveEvents(rawList, todayIso) {
+      // STRICT CLIENT-SIDE AUTO-EXPIRATION: drop any event whose end date < today (Argentina)
+      return (rawList || [])
+        .filter(ev => ev && ev.titulo && ev.fechaInicio && (ev.fechaFin || ev.fechaInicio) >= todayIso)
+        .sort((a, b) => a.fechaInicio.localeCompare(b.fechaInicio) || a.titulo.localeCompare(b.titulo, 'es'));
+    }
+
+    function updateEventsHeaderAndWidget() {
+      const todayIso = getArgentinaTodayIso();
+      const active = filterActiveEvents(eventosState.eventos, todayIso);
+      eventosState.today = todayIso;
+      eventosState.eventos = active;
+
+      const [yy, mm, dd] = todayIso.split('-');
+      const todayArStr = `${dd}/${mm}/${yy}`;
+      const liveEl = document.getElementById('eventsLiveText');
+      if (liveEl) {
+        liveEl.textContent = `${eventosState.live ? 'En vivo' : 'Actualizado'} · ${active.length} próximos (${todayArStr})`;
+      }
+      const srcEl = document.getElementById('eventsSourceNote');
+      if (srcEl) {
+        const srcList = (eventosState.sources || []).join(' · ');
+        srcEl.textContent = `🔄 Fuentes: ${srcList} · Vencimiento automático (hora Argentina): nunca quedan eventos pasados.`;
+      }
+
+      // Highlight the nearest specific dated event (or fallback to first active event) in Hero Widget
+      const nextEl = document.getElementById('nextEventVal');
+      const subEl = document.getElementById('nextEventSub');
+      if (nextEl && subEl) {
+        const featured = active.find(e => e.tipo === 'en-vivo' || e.tipo === 'confirmado') || active[0];
+        if (featured) {
+          const { fullLabel } = formatEventDateParts(featured);
+          const { label } = getCountdownMeta(featured, todayIso);
+          nextEl.textContent = featured.titulo;
+          subEl.textContent = `${label} · ${fullLabel}`;
+        } else {
+          nextEl.textContent = 'Agenda actualizada';
+          subEl.textContent = 'Consultá novedades en @ramalloesbienestar';
+        }
+      }
+    }
+
+    function renderEvents() {
+      const todayIso = getArgentinaTodayIso();
+      const active = filterActiveEvents(eventosState.eventos, todayIso);
+      eventosState.eventos = active;
+      updateEventsHeaderAndWidget();
+
+      const grid = document.getElementById('eventsGrid');
+      if (!grid) return;
+
+      const filtered = active.filter(ev => currentEventCat === 'all' || ev.categoria === currentEventCat);
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="events-empty">No hay eventos próximos cargados en esta categoría por el momento. Probá con <strong>Todos los próximos</strong> o seguí las novedades diarias en <a href="${SOCIAL_CONFIG.mainInstagramUrl}" target="_blank" rel="noopener noreferrer">@ramalloesbienestar</a>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ev => {
+        const { dayBox, monBox, fullLabel } = formatEventDateParts(ev);
+        const cd = getCountdownMeta(ev, todayIso);
+        const safeUrl = /^https?:\/\//i.test(ev.url || '') ? ev.url : SOCIAL_CONFIG.mainInstagramUrl;
+        const safeMaps = /^https?:\/\//i.test(ev.mapsUrl || '') ? ev.mapsUrl : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.lugar || 'Ramallo, Buenos Aires')}`;
+        return `
+          <article class="event-card ${cd.isSoon ? 'is-soon' : ''}">
+            <div>
+              <div class="event-top-row">
+                <div class="event-date-box" aria-hidden="true">
+                  <span class="event-date-day">${escapeHtml(dayBox)}</span>
+                  <span class="event-date-mon">${escapeHtml(monBox)}</span>
+                </div>
+                <div class="event-head-copy">
+                  <div class="event-badges">
+                    <span class="event-countdown ${cd.cls}">${escapeHtml(cd.label)}</span>
+                    <span class="badge-cat">${escapeHtml(ev.categoria)}</span>
+                  </div>
+                  <h3>${escapeHtml(ev.titulo)}</h3>
+                  <div class="event-date-full">${escapeHtml(fullLabel)}</div>
+                </div>
+              </div>
+              <p class="event-desc" style="margin-top:10px;">${escapeHtml(ev.descripcion)}</p>
+              <div class="event-meta-list" style="margin-top:10px;">
+                <div>📍 <strong>Lugar:</strong> ${escapeHtml(ev.lugar)}</div>
+                <div>🕒 <strong>Horario:</strong> ${escapeHtml(ev.horario)}</div>
+                <div>🎟️ <strong>Acceso:</strong> ${escapeHtml(ev.acceso)}</div>
+              </div>
+            </div>
+            <div>
+              <div class="event-source-row" style="margin-bottom:8px;">
+                <span>Fuente: <strong>${escapeHtml(ev.fuente)}</strong></span>
+              </div>
+              <div class="event-actions">
+                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Ver más info ↗</a>
+                <a href="${safeMaps}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-map" title="Ver ubicación del evento en Google Maps">🗺️ Mapa</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterEvents(cat, btn) {
+      currentEventCat = cat;
+      document.querySelectorAll('#eventFilters .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderEvents();
+    }
+
+    async function loadLiveEvents() {
+      const todayIso = getArgentinaTodayIso();
+      if (!eventosState.eventos.length) {
+        eventosState.today = todayIso;
+        eventosState.eventos = filterActiveEvents(buildClientFallbackEvents(todayIso), todayIso);
+        renderEvents();
+      }
+      try {
+        const res = await fetch('/api/eventos', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.eventos)) {
+          const freshToday = getArgentinaTodayIso();
+          eventosState.today = freshToday;
+          eventosState.live = Boolean(data.live);
+          eventosState.sources = Array.isArray(data.sources) && data.sources.length ? data.sources : eventosState.sources;
+          eventosState.eventos = filterActiveEvents(data.eventos, freshToday);
+          renderEvents();
+        }
+      } catch (_) {
+        // Keep auto-expiring client fallback already rendered
+        renderEvents();
+      }
+    }
+
+    // Re-filter and refresh events automatically if the user comes back to an open tab later
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        const nowIso = getArgentinaTodayIso();
+        if (nowIso !== eventosState.today) {
+          loadLiveEvents();
+        } else {
+          renderEvents();
+        }
+      }
+    });
+
     function sendChat() {
       const inp = document.getElementById('chatInput');
       const body = document.getElementById('chatBody');
@@ -2139,11 +2670,20 @@
       inp.value = '';
 
       const q = normalizeText(txt);
-      let reply = "Podés filtrar alojamientos (con consulta directa por Instagram), gastronomía y actividades arriba, consultar la altura del río Paraná, o escuchar los 11 relatos históricos en Patrimonio QR.";
+      let reply = "Podés ver los próximos eventos actualizados en Ramallo, filtrar alojamientos (con consulta directa por Instagram), consultar la altura del río Paraná, o escuchar los 11 relatos históricos en Patrimonio QR.";
       let link = null;
 
       if (q.includes('hola') || q.includes('buenas') || q.includes('buen dia') || q.includes('buenas tardes')) {
-        reply = "¡Hola! Soy el Asistente Ramallo. Te ayudo con alojamientos, altura del río Paraná, cómo llegar en Google Maps, playas, gastronomía y relatos de patrimonio. ¿Qué necesitás saber?";
+        reply = "¡Hola! Soy el Asistente Ramallo. Te ayudo con próximos eventos en Ramallo, alojamientos, altura del río Paraná, cómo llegar en Google Maps, playas y relatos de patrimonio. ¿Qué necesitás saber?";
+      } else if (q.includes('evento') || q.includes('agenda') || q.includes('festival') || q.includes('recital') || q.includes('carnaval') || q.includes('expoagro') || q.includes('feria') || q.includes('finde') || q.includes('fin de semana') || q.includes('que hacer')) {
+        const activeEvs = filterActiveEvents(eventosState.eventos, getArgentinaTodayIso()).slice(0, 3);
+        if (activeEvs.length) {
+          const resumen = activeEvs.map(e => `${e.titulo} (${formatEventDateParts(e).fullLabel})`).join(' · ');
+          reply = `Próximos eventos vigentes en Ramallo: ${resumen}. La sección Eventos elimina automáticamente las fechas pasadas y podés ver novedades diarias en:`;
+        } else {
+          reply = "Revisá la sección Eventos para ver las próximas actividades actualizadas en Ramallo y novedades diarias en:";
+        }
+        link = { href: SOCIAL_CONFIG.mainInstagramUrl, label: "@ramalloesbienestar ↗" };
       } else if (q.includes('dormir') || q.includes('aloj') || q.includes('cabana') || q.includes('hotel') || q.includes('posada') || q.includes('resort') || q.includes('holistico')) {
         reply = "Tenés opciones en Costanera, Ramallo Centro y El Paraíso: Río Holístico, Cabañas Costa de Ramallo, Camberland Ramallo Resort & Spa, Posada Los Ángelos y Alojamiento Rural El Paraíso. Todas incluyen mapa y consulta directa por Instagram:";
         link = { href: SOCIAL_CONFIG.mainInstagramUrl, label: "@ramalloesbienestar ↗" };
@@ -2171,6 +2711,8 @@
     renderSocial();
     renderParanaWidget();
     loadParanaHeight();
+    loadLiveEvents();
+    setInterval(loadLiveEvents, 30 * 60 * 1000);
     const initialSiteParam = parseInt(new URLSearchParams(window.location.search).get('sitio'), 10);
     if (initialSiteParam && sitios.some(s => s.id === initialSiteParam)) {
       selectSite(initialSiteParam);
