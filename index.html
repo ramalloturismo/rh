@@ -208,6 +208,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     h1, h2, h3, h4, .brand-font { font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.015em; }
     html { scroll-behavior: smooth; }
+    section[id], div[id] { scroll-margin-top: 86px; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; }
 
     /* Navbar */
@@ -1182,87 +1183,93 @@
       border-color: var(--primary);
     }
 
-    /* Reels & Editorial Pillars Strip */
+    /* Publicaciones de Instagram — Ramallo es Bienestar */
     .reels-subhead {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .reels-subhead h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--primary-dark);
     }
     .reels-subhead span {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--muted);
     }
     .reels-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
       margin-bottom: 24px;
     }
-    .reel-card {
+    .ig-post-card {
+      background: #ffffff;
+      border: 1px solid #e4dccb;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 22px rgba(15, 76, 92, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .ig-post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(9, 50, 61, 0.14);
+      border-color: var(--brand-teal);
+    }
+    .ig-post-media {
       position: relative;
-      border-radius: 14px;
-      padding: 20px 18px 18px;
-      min-height: 186px;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--brand-cream);
+      overflow: hidden;
+    }
+    .ig-post-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .ig-post-card:hover .ig-post-media img {
+      transform: scale(1.025);
+    }
+    .ig-post-body {
+      padding: 14px 16px 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      text-decoration: none;
-      color: #ffffff;
-      overflow: hidden;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      gap: 10px;
+      flex: 1;
     }
-    .reel-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 26px rgba(9, 50, 61, 0.22);
+    .ig-post-caption {
+      font-size: 0.84rem;
+      color: #475569;
+      line-height: 1.45;
     }
-    .reel-card.tone-rio { background: linear-gradient(145deg, #09323d 0%, #0f5f78 65%, #118ba6 100%); }
-    .reel-card.tone-verde { background: linear-gradient(145deg, #244a1c 0%, #4b7d26 65%, #69a030 100%); }
-    .reel-card.tone-sol { background: linear-gradient(145deg, #7c2d12 0%, #b45309 62%, #d97706 100%); }
-    .reel-card.tone-cultura { background: linear-gradient(145deg, #0f293a 0%, #1e4b63 65%, #2c6a82 100%); }
-    .reel-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .reel-tag {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 4px 9px;
-      border-radius: 99px;
-      color: #fef3c7;
-    }
-    .reel-play {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .reel-card h4 { font-size: 1.04rem; line-height: 1.25; margin: 14px 0 6px; color: #ffffff; }
-    .reel-card p { font-size: 0.83rem; color: rgba(255, 255, 255, 0.88); line-height: 1.45; }
-    .reel-foot {
-      margin-top: 14px;
-      font-size: 0.78rem;
+    .ig-post-caption strong {
+      color: var(--primary-dark);
       font-weight: 700;
-      color: #fde68a;
+    }
+    .ig-post-foot {
+      padding-top: 10px;
+      border-top: 1px solid #eef2f6;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    @media (max-width: 820px) {
+      .reels-grid { grid-template-columns: 1fr; max-width: 440px; margin-left: auto; margin-right: auto; }
     }
 
     /* Hashtags & UGC Bar */
@@ -1900,8 +1907,8 @@
         </div>
 
         <div class="reels-subhead">
-          <h3>Reels y contenidos de Ramallo es Bienestar</h3>
-          <span>Explorá nuestras series en Instagram</span>
+          <h3>Publicaciones destacadas de Ramallo es Bienestar</h3>
+          <span>Tocá cualquier publicación para abrir @ramalloesbienestar en Instagram</span>
         </div>
 
         <div class="reels-grid" id="reelsGrid">
@@ -2191,38 +2198,27 @@
           svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>'
         }
       ],
-      reels: [
+      posts: [
         {
-          tag: "REEL · RÍO PARANÁ",
-          titulo: "Playas doradas y barrancas",
-          desc: "Paseo Viva el Río, bancos de arena e islas para disfrutar el agua a solo 2 horas de CABA.",
-          cta: "Ver en Instagram",
-          tone: "tone-rio",
-          url: "https://www.instagram.com/ramalloesbienestar/reels/"
+          img: "assets/posts/post-01-ramallo-es-bienestar.jpg",
+          alt: "Playas doradas y calma en el Paraná — Ramallo Turismo es Bienestar",
+          caption: "A solo 2 horas de Buenos Aires y 1 hora de Rosario, el ritmo cambia. Playas doradas, barrancas verdes y atardeceres frente al Paraná.",
+          cta: "Ver en @ramalloesbienestar",
+          url: "https://www.instagram.com/ramalloesbienestar/"
         },
         {
-          tag: "REEL · NATURALEZA",
-          titulo: "Calma, verde y desconexión",
-          desc: "Cabañas rodeadas de parque, atardeceres silenciosos y escapadas de bienestar todo el año.",
-          cta: "Ver en Instagram",
-          tone: "tone-verde",
-          url: "https://www.instagram.com/ramalloesbienestar/reels/"
+          img: "assets/posts/post-02-escapada-cabanas.jpg",
+          alt: "Tu escapada verde sin intermediarios — Cabañas Portofino en Ramallo",
+          caption: "Cabañas, posadas y hoteles de Costanera y El Paraíso sin comisiones extra. 15% OFF entre semana con el código RAMALLO15.",
+          cta: "Ver en @ramalloesbienestar",
+          url: "https://www.instagram.com/ramalloesbienestar/"
         },
         {
-          tag: "REEL · GASTRONOMÍA",
-          titulo: "Sabores ribereños y campo",
-          desc: "Boga despinada a la parrilla frente al canal principal y almacenes históricos de El Paraíso.",
-          cta: "Ver en Instagram",
-          tone: "tone-sol",
-          url: "https://www.instagram.com/ramalloesbienestar/reels/"
-        },
-        {
-          tag: "REEL · PATRIMONIO",
-          titulo: "Historia, cultura y agenda",
-          desc: "De la Ruta Borges y el Paso del Tonelero a las ferias costeras y música del fin de semana.",
-          cta: "Ver en Instagram",
-          tone: "tone-cultura",
-          url: "https://www.instagram.com/ramalloesbienestar/reels/"
+          img: "assets/posts/post-03-rio-naturaleza-relax.jpg",
+          alt: "Río, naturaleza y relax — Plan de finde 48 hs en Ramallo",
+          caption: "Plan de finde 48 hs: Paseo Viva el Río, gastronomía ribereña, almacenes de El Paraíso y 11 sitios históricos con Patrimonio QR.",
+          cta: "Ver en @ramalloesbienestar",
+          url: "https://www.instagram.com/ramalloesbienestar/"
         }
       ]
     };
@@ -2740,21 +2736,17 @@
       `).join('');
 
       const rGrid = document.getElementById('reelsGrid');
-      rGrid.innerHTML = SOCIAL_CONFIG.reels.map(r => `
-        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="reel-card ${r.tone}">
-          <div>
-            <div class="reel-top">
-              <span class="reel-tag">${r.tag}</span>
-              <span class="reel-play" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-              </span>
-            </div>
-            <h4>${r.titulo}</h4>
-            <p>${r.desc}</p>
+      rGrid.innerHTML = SOCIAL_CONFIG.posts.map(p => `
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="ig-post-card">
+          <div class="ig-post-media">
+            <img src="${p.img}" alt="${p.alt}" loading="lazy">
           </div>
-          <div class="reel-foot">
-            <span>${r.cta}</span>
-            <span aria-hidden="true">→</span>
+          <div class="ig-post-body">
+            <p class="ig-post-caption"><strong>@ramalloesbienestar</strong> ${p.caption}</p>
+            <div class="ig-post-foot">
+              <span>${p.cta}</span>
+              <span aria-hidden="true">↗</span>
+            </div>
           </div>
         </a>
       `).join('');
