@@ -330,6 +330,101 @@
       padding-bottom: 16px;
       margin-bottom: 18px;
     }
+    .patrimonio-media-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+    .patrimonio-photo-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 8px 22px rgba(15, 76, 92, 0.08);
+    }
+    .patrimonio-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .patrimonio-photo-card:hover img {
+      transform: scale(1.02);
+    }
+    .patrimonio-photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 14px 10px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.78) 100%);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .patrimonio-map-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      min-height: 250px;
+      box-shadow: 0 8px 22px rgba(15, 76, 92, 0.06);
+    }
+    .patrimonio-map-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 195px;
+      border: 0;
+      display: block;
+      background: #e2e8f0;
+    }
+    .patrimonio-map-foot {
+      padding: 10px 12px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .patrimonio-address {
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.35;
+      flex: 1;
+      min-width: 150px;
+    }
+    .patrimonio-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .patrimonio-map-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
     .audio-bar {
       background: #f1f5f9;
       border: 1px solid #e2e8f0;
@@ -409,16 +504,38 @@
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 8px 10px;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
     }
     .site-pill-card:hover, .site-pill-card.selected {
       border-color: var(--primary);
       background: var(--teal-soft);
     }
-    .site-pill-card strong { display: block; font-size: 0.92rem; color: var(--primary); }
-    .site-pill-card span { font-size: 0.78rem; color: var(--muted); }
+    .site-pill-card:hover { transform: translateY(-1px); }
+    .site-pill-thumb {
+      width: 58px;
+      height: 44px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e2e8f0;
+      border: 1px solid rgba(15, 76, 92, 0.12);
+    }
+    .site-pill-info { min-width: 0; }
+    .site-pill-card strong { display: block; font-size: 0.88rem; color: var(--primary); line-height: 1.25; }
+    .site-pill-card span { font-size: 0.76rem; color: var(--muted); display: block; margin-top: 2px; }
+    @media (max-width: 820px) {
+      .patrimonio-media-grid {
+        grid-template-columns: 1fr;
+      }
+      .patrimonio-map-card {
+        min-height: 230px;
+      }
+    }
 
     /* Cuponera */
     .voucher-card {
@@ -1112,7 +1229,7 @@
     <div class="sec-head" id="patrimonio">
       <div>
         <h2>Patrimonio de Ramallo con QR y Audio-Guía</h2>
-        <p>Seleccioná cualquiera de los 11 sitios históricos para leer su historia, ver datos curiosos o escuchar el relato.</p>
+        <p>Seleccioná cualquiera de los 11 sitios históricos para ver su imagen, su ubicación en el mapa, leer datos curiosos o escuchar el relato.</p>
       </div>
     </div>
 
@@ -1124,8 +1241,33 @@
           <p id="pCopete" style="color:var(--muted);">El museo que guarda la memoria arqueológica, colonial y ribereña del partido.</p>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:0.85rem; font-weight:700; color:var(--primary);" id="pZone">📍 Centro, Ramallo Centro</div>
+          <div style="font-size:0.85rem; font-weight:700; color:var(--primary);" id="pZone">📍 Ramallo Centro</div>
           <div style="font-size:0.82rem; color:var(--muted);" id="pHours">🕒 Mar a vie 9 a 13 h · Sáb y dom 15 a 19 h</div>
+        </div>
+      </div>
+
+      <div class="patrimonio-media-grid">
+        <figure class="patrimonio-photo-card">
+          <img id="pPhoto" src="assets/patrimonio/sitio-01.jpg" alt="Museo Municipal Hércules Rabagliati — Ramallo Centro" loading="eager">
+          <figcaption class="patrimonio-photo-caption">
+            <span id="pPhotoCaption">Sitio 01 de 11 · Ramallo Centro</span>
+            <span>📷 Patrimonio QR</span>
+          </figcaption>
+        </figure>
+        <div class="patrimonio-map-card">
+          <iframe
+            id="pMapFrame"
+            class="patrimonio-map-frame"
+            title="Ubicación en el mapa de Museo Municipal Hércules Rabagliati"
+            src="https://maps.google.com/maps?q=-33.4847614%2C-60.0028507&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+          <div class="patrimonio-map-foot">
+            <div class="patrimonio-address" id="pAddress">📍 Av. Mariano Moreno 900–998 (frente a Plaza Bustos), Ramallo Centro</div>
+            <a id="pMapLink" class="patrimonio-map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-33.4847614%2C-60.0028507" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a Museo Municipal Hércules Rabagliati en Google Maps">🗺️ Cómo llegar ↗</a>
+          </div>
         </div>
       </div>
 
@@ -1398,19 +1540,162 @@
       }
     ];
 
-    // 2. LOS 11 SITIOS HISTÓRICOS DE PATRIMONIO
+    // 2. LOS 11 SITIOS HISTÓRICOS DE PATRIMONIO (con imagen y ubicación en el mapa)
     const sitios = [
-      { id: 1, nombre: "Museo Municipal Hércules Rabagliati", zona: "Ramallo Centro", tag: "MUSEO SIGLO XX · FUNDADO EN 1975", copete: "El museo que guarda la memoria arqueológica, colonial y ribereña del partido.", historia: "El Museo Municipal lleva el nombre de Hércules Rabagliati, vecino y coleccionista que dedicó su vida a reunir piezas de la historia local. Sus salas recorren desde los primeros pueblos originarios de la ribera del Paraná hasta la vida del puerto y el ferrocarril en el siglo XX.", curioso: "Conserva una colección de fósiles hallados en las barrancas del Paraná.", horarios: "Mar a vie 9 a 13 h · Sáb y dom 15 a 19 h" },
-      { id: 2, nombre: "Estancia La Rivera (Borges)", zona: "Zona Rural / Ribera", tag: "PATRIMONIO LITERARIO Y RURAL", copete: "Histórica estancia vinculada a la memoria literaria y rural de Ramallo.", historia: "Emblemático casco rural ligado a la historia agraria del partido y a las visitas de Jorge Luis Borges a la región, integrando paisaje pampeano y barrancas.", curioso: "Forma parte central de la Ruta Borges en el norte bonaerense.", horarios: "Visitas programadas" },
-      { id: 3, nombre: "Parroquia San Francisco Javier", zona: "Ramallo Centro", tag: "ARQUITECTURA RELIGIOSA · SIGLO XIX", copete: "Templo histórico frente a la plaza principal, eje de la vida comunitaria.", historia: "Ubicada frente a la Plaza José María Bustos, acompaña el crecimiento institucional y social de Ramallo desde sus orígenes.", curioso: "Sus campanas marcaron históricamente las celebraciones patronales del pueblo.", horarios: "Abierto en horario de culto" },
-      { id: 4, nombre: "Paseo Viva el Río Leandro Mansilla", zona: "Costanera", tag: "PAISAJE NATURAL Y RIBEREÑO", copete: "Balcón natural sobre las barrancas y la ribera del río Paraná.", historia: "Corredor costero diseñado para disfrutar las barrancas, las playas y la actividad náutica sobre el canal principal del Paraná.", curioso: "Desde sus miradores pasan a corta distancia los buques de ultramar.", horarios: "Acceso libre 24 h" },
-      { id: 5, nombre: "Apeadero El Paraíso", zona: "El Paraíso", tag: "PATRIMONIO FERROVIARIO", copete: "Posta ferroviaria y entorno rural tradicional de El Paraíso.", historia: "Testimonio de la expansión del ferrocarril y la producción agropecuaria que dio origen a los pueblos del interior del partido.", curioso: "Punto de partida habitual para circuitos de cicloturismo y gastronomía rural.", horarios: "Acceso libre exterior" },
-      { id: 6, nombre: "Castillo de Rafael Obligado", zona: "Costa del Paraná", tag: "ARQUITECTURA NEOGÓTICA", copete: "Emblemática construcción vinculada al poeta nacional Rafael Obligado.", historia: "Construido a fines del siglo XIX sobre las barrancas del Paraná, inspirado en los castillos europeos de estilo neogótico.", curioso: "Su silueta con torres sobre la barranca dio origen a numerosas leyendas locales.", horarios: "Consultar visitas guiadas" },
-      { id: 7, nombre: "Paso del Tonelero", zona: "Ribera del Paraná", tag: "SITIO HISTÓRICO NACIONAL", copete: "Escenario ribereño de combates navales en defensa de la soberanía.", historia: "Paso estratégico sobre el Paraná donde las baterías costeras enfrentaron a flotas extranjeras a mediados del siglo XIX.", curioso: "La altura de sus barrancas permitía dominar visualmente el paso estrecho del río.", horarios: "Acceso libre" },
-      { id: 8, nombre: "Monumento al Flaco Traverso", zona: "Ramallo", tag: "PATRIMONIO DEPORTIVO", copete: "Homenaje al múltiple campeón del automovilismo Juan María Traverso.", historia: "Espacio dedicado a celebrar la trayectoria del máximo ídolo deportivo de Ramallo y leyenda del automovilismo argentino.", curioso: "Traverso obtuvo 16 campeonatos nacionales en las principales categorías.", horarios: "Acceso libre 24 h" },
-      { id: 9, nombre: "Plaza José María Bustos", zona: "Ramallo Centro", tag: "ESPACIO FUNDACIONAL", copete: "Plaza principal rodeada de edificios históricos e institucionales.", historia: "Corazón cívico de Ramallo Centro, trazado junto con el diseño fundacional de la ciudad.", curioso: "Conserva el diseño simétrico clásico de las plazas fundacionales bonaerenses.", horarios: "Acceso libre 24 h" },
-      { id: 10, nombre: "Capilla Sagrado Corazón de Jesús", zona: "Partido de Ramallo", tag: "PATRIMONIO ARQUITECTÓNICO", copete: "Templo de valor histórico y espiritual para las familias de la zona.", historia: "Construcción religiosa tradicional que refleja el aporte de los primeros pobladores e inmigrantes del partido.", curioso: "Es sede de celebraciones comunitarias tradicionales cada año.", horarios: "Horarios de misa" },
-      { id: 11, nombre: "El Galpón del Flaco", zona: "Ramallo", tag: "MUSEO AUTOMOVILÍSTICO", copete: "Espacio dedicado a los autos históricos, trofeos y recuerdos de Traverso.", historia: "Reúne vehículos originales con los que compitió Juan María Traverso, cascos, buzos antiflama y trofeos históricos.", curioso: "Conserva piezas mecánicas originales restauradas en su propio taller de Ramallo.", horarios: "Consultar apertura" }
+      {
+        id: 1,
+        nombre: "Museo Municipal Hércules Rabagliati",
+        zona: "Ramallo Centro",
+        direccion: "Av. Mariano Moreno 900–998 (frente a Plaza Bustos), Ramallo Centro",
+        mapsQuery: "-33.4847614,-60.0028507",
+        mapsZoom: 16,
+        imagen: "assets/patrimonio/sitio-01.jpg",
+        tag: "MUSEO SIGLO XX · FUNDADO EN 1975",
+        copete: "El museo que guarda la memoria arqueológica, colonial y ribereña del partido.",
+        historia: "El Museo Municipal lleva el nombre de Hércules Rabagliati, vecino y coleccionista que dedicó su vida a reunir piezas de la historia local. Sus salas recorren desde los primeros pueblos originarios de la ribera del Paraná hasta la vida del puerto y el ferrocarril en el siglo XX.",
+        curioso: "Conserva una colección de fósiles hallados en las barrancas del Paraná.",
+        horarios: "Mar a vie 9 a 13 h · Sáb y dom 15 a 19 h"
+      },
+      {
+        id: 2,
+        nombre: "Estancia La Rivera (Borges)",
+        zona: "Zona Rural / Ribera",
+        direccion: "Zona Rural · Barrancas del Paraná, camino a El Paraíso, Partido de Ramallo",
+        mapsQuery: "Estancia La Rivera, El Paraiso, Ramallo, Buenos Aires",
+        mapsZoom: 13,
+        imagen: "assets/patrimonio/sitio-02.jpg",
+        tag: "PATRIMONIO LITERARIO Y RURAL",
+        copete: "Histórica estancia vinculada a la memoria literaria y rural de Ramallo.",
+        historia: "Emblemático casco rural ligado a la historia agraria del partido y a las visitas de Jorge Luis Borges a la región, integrando paisaje pampeano y barrancas.",
+        curioso: "Forma parte central de la Ruta Borges en el norte bonaerense.",
+        horarios: "Visitas programadas"
+      },
+      {
+        id: 3,
+        nombre: "Parroquia San Francisco Javier",
+        zona: "Ramallo Centro",
+        direccion: "Av. Bartolomé Mitre 810 (frente a Plaza Bustos), Ramallo Centro",
+        mapsQuery: "-33.4855889,-60.0026276",
+        mapsZoom: 16,
+        imagen: "assets/patrimonio/sitio-03.jpg",
+        tag: "ARQUITECTURA RELIGIOSA · SIGLO XIX",
+        copete: "Templo histórico frente a la plaza principal, eje de la vida comunitaria.",
+        historia: "Ubicada frente a la Plaza José María Bustos, acompaña el crecimiento institucional y social de Ramallo desde sus orígenes.",
+        curioso: "Sus campanas marcaron históricamente las celebraciones patronales del pueblo.",
+        horarios: "Abierto en horario de culto"
+      },
+      {
+        id: 4,
+        nombre: "Paseo Viva el Río Leandro Mansilla",
+        zona: "Costanera",
+        direccion: "Av. Costanera Leandro Mansilla, Costanera, Ramallo",
+        mapsQuery: "Paseo Viva el Rio Leandro Mansilla, Ramallo, Buenos Aires",
+        mapsZoom: 15,
+        imagen: "assets/patrimonio/sitio-04.jpg",
+        tag: "PAISAJE NATURAL Y RIBEREÑO",
+        copete: "Balcón natural sobre las barrancas y la ribera del río Paraná.",
+        historia: "Corredor costero diseñado para disfrutar las barrancas, las playas y la actividad náutica sobre el canal principal del Paraná.",
+        curioso: "Desde sus miradores pasan a corta distancia los buques de ultramar.",
+        horarios: "Acceso libre 24 h"
+      },
+      {
+        id: 5,
+        nombre: "Apeadero El Paraíso",
+        zona: "El Paraíso",
+        direccion: "Estación El Paraíso, RP 1001 (a 11 km de Ramallo), El Paraíso",
+        mapsQuery: "-33.5686817,-59.9784948",
+        mapsZoom: 15,
+        imagen: "assets/patrimonio/sitio-05.jpg",
+        tag: "PATRIMONIO FERROVIARIO",
+        copete: "Posta ferroviaria y entorno rural tradicional de El Paraíso.",
+        historia: "Testimonio de la expansión del ferrocarril y la producción agropecuaria que dio origen a los pueblos del interior del partido.",
+        curioso: "Punto de partida habitual para circuitos de cicloturismo y gastronomía rural.",
+        horarios: "Acceso libre exterior"
+      },
+      {
+        id: 6,
+        nombre: "Castillo de Rafael Obligado",
+        zona: "Costa del Paraná",
+        direccion: "Camino Secundario 087-01, Costa del Paraná, Partido de Ramallo",
+        mapsQuery: "-33.5517167,-59.8696804",
+        mapsZoom: 14,
+        imagen: "assets/patrimonio/sitio-06.jpg",
+        tag: "ARQUITECTURA NEOGÓTICA",
+        copete: "Emblemática construcción vinculada al poeta nacional Rafael Obligado.",
+        historia: "Construido a fines del siglo XIX sobre las barrancas del Paraná, inspirado en los castillos europeos de estilo neogótico.",
+        curioso: "Su silueta con torres sobre la barranca dio origen a numerosas leyendas locales.",
+        horarios: "Consultar visitas guiadas"
+      },
+      {
+        id: 7,
+        nombre: "Paso del Tonelero",
+        zona: "Ribera del Paraná",
+        direccion: "El Tonelero, Ribera del Río Paraná, Partido de Ramallo",
+        mapsQuery: "-33.4098602,-60.1010513",
+        mapsZoom: 14,
+        imagen: "assets/patrimonio/sitio-07.jpg",
+        tag: "SITIO HISTÓRICO NACIONAL",
+        copete: "Escenario ribereño de combates navales en defensa de la soberanía.",
+        historia: "Paso estratégico sobre el Paraná donde las baterías costeras enfrentaron a flotas extranjeras a mediados del siglo XIX.",
+        curioso: "La altura de sus barrancas permitía dominar visualmente el paso estrecho del río.",
+        horarios: "Acceso libre"
+      },
+      {
+        id: 8,
+        nombre: "Monumento al Flaco Traverso",
+        zona: "Villa Ramallo",
+        direccion: "Av. Dusso y Ruta Provincial 51 (Km 4), Villa Ramallo",
+        mapsQuery: "Monumento a Juan Maria Traverso, Ruta Provincial 51, Villa Ramallo, Buenos Aires",
+        mapsZoom: 15,
+        imagen: "assets/patrimonio/sitio-08.jpg",
+        tag: "PATRIMONIO DEPORTIVO",
+        copete: "Homenaje al múltiple campeón del automovilismo Juan María Traverso.",
+        historia: "Espacio dedicado a celebrar la trayectoria del máximo ídolo deportivo de Ramallo y leyenda del automovilismo argentino.",
+        curioso: "Traverso obtuvo 16 campeonatos nacionales en las principales categorías.",
+        horarios: "Acceso libre 24 h"
+      },
+      {
+        id: 9,
+        nombre: "Plaza José María Bustos",
+        zona: "Ramallo Centro",
+        direccion: "Av. Bartolomé Mitre y Av. San Martín, Ramallo Centro",
+        mapsQuery: "-33.4850363,-60.0045312",
+        mapsZoom: 16,
+        imagen: "assets/patrimonio/sitio-09.jpg",
+        tag: "ESPACIO FUNDACIONAL",
+        copete: "Plaza principal rodeada de edificios históricos e institucionales.",
+        historia: "Corazón cívico de Ramallo Centro, trazado junto con el diseño fundacional de la ciudad.",
+        curioso: "Conserva el diseño simétrico clásico de las plazas fundacionales bonaerenses.",
+        horarios: "Acceso libre 24 h"
+      },
+      {
+        id: 10,
+        nombre: "Capilla Sagrado Corazón de Jesús",
+        zona: "El Paraíso",
+        direccion: "Plaza Damiro Rocco, El Paraíso, Partido de Ramallo",
+        mapsQuery: "Capilla Sagrado Corazon de Jesus, El Paraiso, Ramallo, Buenos Aires",
+        mapsZoom: 15,
+        imagen: "assets/patrimonio/sitio-10.jpg",
+        tag: "PATRIMONIO ARQUITECTÓNICO",
+        copete: "Templo de valor histórico y espiritual para las familias de la zona.",
+        historia: "Construcción religiosa tradicional que refleja el aporte de los primeros pobladores e inmigrantes del partido.",
+        curioso: "Es sede de celebraciones comunitarias tradicionales cada año.",
+        horarios: "Horarios de misa"
+      },
+      {
+        id: 11,
+        nombre: "El Galpón del Flaco",
+        zona: "Villa Ramallo",
+        direccion: "Calle Rincón 397, Villa Ramallo",
+        mapsQuery: "-33.5006868,-60.0701193",
+        mapsZoom: 16,
+        imagen: "assets/patrimonio/sitio-11.jpg",
+        tag: "MUSEO AUTOMOVILÍSTICO",
+        copete: "Espacio dedicado a los autos históricos, trofeos y recuerdos de Traverso.",
+        historia: "Reúne vehículos originales con los que compitió Juan María Traverso, cascos, buzos antiflama y trofeos históricos.",
+        curioso: "Conserva piezas mecánicas originales restauradas en su propio taller de Ramallo.",
+        horarios: "Consultar apertura"
+      }
     ];
 
     let currentCat = 'all';
@@ -1542,12 +1827,57 @@
       renderPlaces();
     }
 
+    function getSiteEmbedUrl(s) {
+      const q = encodeURIComponent(s.mapsQuery || `${s.nombre}, Ramallo, Buenos Aires`);
+      const z = s.mapsZoom || 15;
+      return `https://maps.google.com/maps?q=${q}&t=&z=${z}&ie=UTF8&iwloc=&output=embed`;
+    }
+
+    function getSiteDirectionsUrl(s) {
+      const q = encodeURIComponent(s.mapsQuery || `${s.nombre}, Ramallo, Buenos Aires`);
+      return `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+    }
+
+    function renderSiteMedia(s) {
+      const photoEl = document.getElementById('pPhoto');
+      const captionEl = document.getElementById('pPhotoCaption');
+      const addrEl = document.getElementById('pAddress');
+      const mapFrame = document.getElementById('pMapFrame');
+      const mapLink = document.getElementById('pMapLink');
+      const num = String(s.id).padStart(2, '0');
+
+      if (photoEl && s.imagen) {
+        photoEl.src = s.imagen;
+        photoEl.alt = `${s.nombre} — ${s.zona}`;
+      }
+      if (captionEl) {
+        captionEl.textContent = `Sitio ${num} de ${sitios.length} · ${s.zona}`;
+      }
+      if (addrEl) {
+        addrEl.textContent = '📍 ' + (s.direccion || s.zona);
+      }
+      if (mapFrame) {
+        const nextEmbed = getSiteEmbedUrl(s);
+        if (mapFrame.getAttribute('src') !== nextEmbed) {
+          mapFrame.setAttribute('src', nextEmbed);
+        }
+        mapFrame.title = `Ubicación en el mapa de ${s.nombre}`;
+      }
+      if (mapLink) {
+        mapLink.href = getSiteDirectionsUrl(s);
+        mapLink.setAttribute('aria-label', `Cómo llegar a ${s.nombre} en Google Maps`);
+      }
+    }
+
     function renderPatrimonioList() {
       const pGrid = document.getElementById('patrimonioGrid');
       pGrid.innerHTML = sitios.map(s => `
         <div class="site-pill-card ${s.id === currentSite.id ? 'selected' : ''}" onclick="selectSite(${s.id})">
-          <strong>${s.id}. ${s.nombre}</strong>
-          <span>${s.zona}</span>
+          <img class="site-pill-thumb" src="${s.imagen}" alt="${s.nombre}" loading="lazy">
+          <div class="site-pill-info">
+            <strong>${s.id}. ${s.nombre}</strong>
+            <span>📍 ${s.zona}</span>
+          </div>
         </div>
       `).join('');
     }
@@ -1642,6 +1972,7 @@
       document.getElementById('pCurious').innerHTML = `<strong>💡 Dato curioso:</strong> ${s.curioso}`;
       document.getElementById('pZone').textContent = '📍 ' + s.zona;
       document.getElementById('pHours').textContent = '🕒 ' + s.horarios;
+      renderSiteMedia(s);
       prepareCurrentAudio();
       renderPatrimonioList();
     }
@@ -1825,7 +2156,7 @@
       } else if (q.includes('comer') || q.includes('pescado') || q.includes('parrilla') || q.includes('gastronomia') || q.includes('almacen')) {
         reply = "Sobre la Costanera encontrás parrillas con boga despinada y dorado al río, y en El Paraíso almacenes de campo tradicionales con picadas y empanadas criollas.";
       } else if (q.includes('patrimonio') || q.includes('museo') || q.includes('historia') || q.includes('relato') || q.includes('audio') || q.includes('escuchar') || q.includes('qr')) {
-        reply = "En la sección Patrimonio QR podés recorrer los 11 sitios históricos (Museo Rabagliati, Estancia La Rivera, Castillo de Obligado, Paso del Tonelero, El Galpón del Flaco y más) y escuchar cada relato con la voz oficial de Ramallo Turismo en ES, EN y PT.";
+        reply = "En la sección Patrimonio QR podés recorrer los 11 sitios históricos con fotos, mapa interactivo y botón Cómo llegar (Museo Rabagliati, Estancia La Rivera, Castillo de Obligado, Paso del Tonelero, El Galpón del Flaco y más), además de escuchar cada relato con la voz oficial de Ramallo Turismo en ES, EN y PT.";
       } else if (q.includes('cupon') || q.includes('descuento') || q.includes('beneficio') || q.includes('promo')) {
         reply = "En la Cuponera de Beneficios tenés 15% OFF entre semana (RAMALLO15), Late Check-Out los domingos (DOMINGORAMALLO) y 2x1 en meriendas ribereñas (MERIENDA2X1).";
       } else if (q.includes('redes') || q.includes('instagram') || q.includes('bienestar') || q.includes('reel')) {
@@ -1844,6 +2175,7 @@
     if (initialSiteParam && sitios.some(s => s.id === initialSiteParam)) {
       selectSite(initialSiteParam);
     } else {
+      renderSiteMedia(currentSite);
       prepareCurrentAudio();
       renderPatrimonioList();
     }
