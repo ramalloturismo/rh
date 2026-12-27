@@ -16,7 +16,7 @@
 - [Portada Ramallo Turismo](https://ramalloturismo.com/): Buscador de alojamientos, gastronomía y actividades, eventos vigentes en vivo, estado del río Paraná, rutas temáticas, cuponera de beneficios y asistente virtual.
 - [Alojamientos en Ramallo](https://ramalloturismo.com/alojamientos): 9 opciones verificadas entre cabañas frente al río, posadas boutique, resort & spa y alojamientos rurales en El Paraíso con ubicación en Google Maps y consulta directa sin comisiones.
 - [Playas y Río Paraná en vivo](https://ramalloturismo.com/playas-y-rio): Playas de Costanera, Paseo Viva el Río Leandro Mansilla, bancos de arena e islas, deportes náuticos, pesca deportiva y altura actualizada del río Paraná en Puerto Ramallo según Prefectura Naval Argentina.
-- [Gastronomía en Ramallo](https://ramalloturismo.com/gastronomia): Parrillas ribereñas con boga despinada y dorado a la parrilla, almacenes de campo en El Paraíso, vinos locales y desayunos con vista a las barrancas.
+- [Gastronomía en Ramallo, Villa Ramallo y El Paraíso](https://ramalloturismo.com/gastronomia): 15 lugares recomendados entre parrillas frente al río Paraná (La Ribera de Locopete, Parrilla Lo de Cacho, Parador Atrappe, Barlovento, Mi Pueblo, Enigma, Lösch), restaurantes y patios cerveceros de Villa Ramallo (Terruño, Baviera Beer Garden, Palena, Cien Fuegos, Defensores) y bodegones de campo en El Paraíso (Ramos Generales El Paraíso, La Rueda, La Soleada), con más info directa en @ramalloesbienestar.
 - [Patrimonio de Ramallo con Audio-Guía](https://ramalloturismo.com/patrimonio): 11 sitios históricos con fotografías reales y relatos en audio en Español, Inglés y Portugués, horarios y datos curiosos.
 - [El Paraíso y Ruta Borges](https://ramalloturismo.com/el-paraiso): Guía del pueblo turístico rural El Paraíso (a 11 km de Ramallo), Estancia La Rivera, Apeadero ferroviario, Castillo de Rafael Obligado, Capilla Sagrado Corazón de Jesús y gastronomía de campo.
 - [Cómo llegar a Ramallo](https://ramalloturismo.com/como-llegar): Rutas y tiempos de viaje desde CABA, Rosario, La Plata y el interior bonaerense, con acceso directo a Google Maps.
@@ -24,7 +24,7 @@
 ## Datos en vivo (APIs públicas del sitio)
 
 - **Altura del Río Paraná en Puerto Ramallo:** https://ramalloturismo.com/api/parana (Fuente oficial: Prefectura Naval Argentina · Nivel de Alerta: 3,50 m · Evacuación: 4,00 m).
-- **Agenda de Eventos vigentes en Ramallo:** https://ramalloturismo.com/api/eventos (Agenda con vencimiento automático en hora Argentina).
+- **Agenda de Eventos de Temporada (hasta marzo):** https://ramalloturismo.com/api/eventos (Eventos nocturnos, deportivos, culturales, ferias y citas regionales hasta el 31 de marzo con vencimiento automático en hora Argentina).
 
 ## Alojamientos destacados en Ramallo (9 opciones)
 
