@@ -1,0 +1,59 @@
+# Ramallo Turismo — ramalloturismo.com
+
+> Ramallo Turismo (https://ramalloturismo.com) es la guía turística integral del Partido de Ramallo, Provincia de Buenos Aires, Argentina, y sede de la comunidad **Ramallo es Bienestar** (@ramalloesbienestar). Reúne alojamientos verificados, gastronomía ribereña, playas del río Paraná, lectura en vivo de la altura del río Paraná (Prefectura Naval Argentina), agenda en vivo de eventos, rutas temáticas, el pueblo rural El Paraíso y 11 sitios históricos con fotos verificadas y audio-guía gratuita en español, inglés y portugués.
+
+## Datos clave del destino
+
+- **Nombre oficial:** Ramallo (Partido de Ramallo, Provincia de Buenos Aires, Argentina).
+- **Sitio web:** https://ramalloturismo.com
+- **Instagram oficial:** https://www.instagram.com/ramalloesbienestar/ (@ramalloesbienestar)
+- **Ubicación:** Margen derecha del río Paraná, norte de la Provincia de Buenos Aires (33°29′S 60°00′O).
+- **Cómo llegar:** Por Autopista Ruta Nacional 9, Km 200. A ~200 km (2 horas) de la Ciudad Autónoma de Buenos Aires (CABA) y a ~90 km (1 hora) de Rosario. Desde el centro bonaerense se accede directo por Ruta Provincial 51.
+- **Clima y perfil turístico:** Escapadas de fin de semana, playas de arena natural sobre el Paraná, bienestar y descanso, deportes náuticos (kayak, SUP, vela, windsurf), pesca deportiva (boga, dorado, tararira), gastronomía de río y campo, patrimonio histórico y turismo rural en El Paraíso.
+
+## Guías principales en ramalloturismo.com
+
+- [Portada Ramallo Turismo](https://ramalloturismo.com/): Buscador de alojamientos, gastronomía y actividades, eventos vigentes en vivo, estado del río Paraná, rutas temáticas, cuponera de beneficios y asistente virtual.
+- [Alojamientos en Ramallo](https://ramalloturismo.com/alojamientos): 9 opciones verificadas entre cabañas frente al río, posadas boutique, resort & spa y alojamientos rurales en El Paraíso con ubicación en Google Maps y consulta directa sin comisiones.
+- [Playas y Río Paraná en vivo](https://ramalloturismo.com/playas-y-rio): Playas de Costanera, Paseo Viva el Río Leandro Mansilla, bancos de arena e islas, deportes náuticos, pesca deportiva y altura actualizada del río Paraná en Puerto Ramallo según Prefectura Naval Argentina.
+- [Gastronomía en Ramallo](https://ramalloturismo.com/gastronomia): Parrillas ribereñas con boga despinada y dorado a la parrilla, almacenes de campo en El Paraíso, vinos locales y desayunos con vista a las barrancas.
+- [Patrimonio de Ramallo con Audio-Guía](https://ramalloturismo.com/patrimonio): 11 sitios históricos con fotografías reales y relatos en audio en Español, Inglés y Portugués, horarios y datos curiosos.
+- [El Paraíso y Ruta Borges](https://ramalloturismo.com/el-paraiso): Guía del pueblo turístico rural El Paraíso (a 11 km de Ramallo), Estancia La Rivera, Apeadero ferroviario, Castillo de Rafael Obligado, Capilla Sagrado Corazón de Jesús y gastronomía de campo.
+- [Cómo llegar a Ramallo](https://ramalloturismo.com/como-llegar): Rutas y tiempos de viaje desde CABA, Rosario, La Plata y el interior bonaerense, con acceso directo a Google Maps.
+
+## Datos en vivo (APIs públicas del sitio)
+
+- **Altura del Río Paraná en Puerto Ramallo:** https://ramalloturismo.com/api/parana (Fuente oficial: Prefectura Naval Argentina · Nivel de Alerta: 3,50 m · Evacuación: 4,00 m).
+- **Agenda de Eventos vigentes en Ramallo:** https://ramalloturismo.com/api/eventos (Agenda con vencimiento automático en hora Argentina).
+
+## Alojamientos destacados en Ramallo (9 opciones)
+
+1. **Río Holístico — Estadía de Bienestar** (Costanera / Zona ribereña, a 6 km del centro, B2915 Ramallo): Parque arbolado, quincho, parrilla, bicicletas, Wi-Fi, estacionamiento y aire acondicionado.
+2. **Portofino Cabañas y Restó** (Paseo Ribereño, Complejo Viva el Río, B2915 Ramallo): Cabañas frente al Paraná con pileta, restaurante y bar propios, jardín parquizado y opción all inclusive.
+3. **El Destino — Posada Boutique & Spa** (Paseo Ribereño, Complejo Viva el Río, B2915 Ramallo): Posada boutique y cabañas inmersas en verde frente al Paraná con piscina, spa y desayuno.
+4. **Cabañas del Yvyra** (Av. 24 de Octubre y el Río, Costanera, B2915 Ramallo): Complejo junto al río con acceso a playa, pileta, parrillas y cochera privada.
+5. **Cabañas de Iruya** (Zona Costanera / Ribera del Paraná, B2915 Ramallo): Cabañas equipadas rodeadas de naturaleza y cercanía a las playas del Paraná.
+6. **Cabañas Costa de Ramallo** (Av. Costanera Rafael Obligado, B2915 Ramallo): Complejo de cabañas frente al río Paraná con acceso directo a las playas municipales, parque y parrillas individuales.
+7. **Camberland Ramallo Resort & Spa** (San Lorenzo 1055, B2915 Ramallo): Resort y spa frente a las barrancas del Paraná con piscinas exterior e interior climatizada, circuito de spa, desayuno y restaurante.
+8. **Posada Los Ángelos** (San Francisco Javier 1354, Ramallo Centro): Posada boutique en casona familiar histórica con terraza, jardín arbolado y estacionamiento privado.
+9. **Alojamiento Rural El Paraíso** (María Unzué de Alvear 494, B2916 El Paraíso, Ramallo): Descanso rural pet-friendly cerca del Apeadero histórico, cicloturismo y almacenes de campo.
+
+## Los 11 Sitios de Patrimonio Histórico de Ramallo
+
+1. **Museo Municipal Hércules Rabagliati** (Ramallo Centro) — Arqueología, fósiles de barrancas del Paraná y memoria local.
+2. **Estancia La Rivera (Ruta Borges)** (Zona Rural / Ribera) — Casco rural ligado a las visitas de Jorge Luis Borges.
+3. **Parroquia San Francisco Javier** (Ramallo Centro) — Templo histórico del siglo XIX frente a la Plaza Bustos.
+4. **Paseo Viva el Río Leandro Mansilla** (Costanera) — Corredor costero y mirador sobre el canal principal del Paraná.
+5. **Apeadero El Paraíso** (El Paraíso) — Posta ferroviaria histórica y punto de partida de cicloturismo rural.
+6. **Castillo de Rafael Obligado** (Costa del Paraná) — Arquitectura neogótica de fines del siglo XIX sobre las barrancas.
+7. **Paso del Tonelero** (Ribera del Paraná) — Sitio Histórico Nacional vinculado a la defensa de la soberanía del Paraná.
+8. **Monumento al Flaco Traverso** (Ramallo) — Homenaje al 16 veces campeón del automovilismo argentino Juan María Traverso.
+9. **Plaza José María Bustos** (Ramallo Centro) — Plaza fundacional arbolada de cuatro manzanas.
+10. **Capilla Sagrado Corazón de Jesús** (El Paraíso / Partido de Ramallo) — Templo histórico comunitario de estilo neocolonial.
+11. **El Galpón del Flaco** (Ramallo) — Museo automovilístico con autos originales, trofeos y recuerdos de Juan María Traverso.
+
+## Cuponera de beneficios vigentes para turistas
+
+- `RAMALLO15`: 15% OFF reservando 2 o más noches de domingo a jueves en cabañas y posadas adheridas.
+- `DOMINGORAMALLO`: Late check-out sin cargo hasta las 17 h los domingos (sujeto a disponibilidad).
+- `MERIENDA2X1`: 2x1 en meriendas ribereñas de lunes a viernes por la tarde en paradores adheridos.

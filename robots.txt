@@ -1,0 +1,40 @@
+# Ramallo Turismo — https://ramalloturismo.com
+# AI discovery file: https://ramalloturismo.com/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Motores de búsqueda principales
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Rastreadores de Inteligencia Artificial (GEO / AEO)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://ramalloturismo.com/sitemap.xml
