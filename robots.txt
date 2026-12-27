@@ -1,5 +1,5 @@
-# Ramallo Turismo — https://ramalloturismo.com
-# AI discovery file: https://ramalloturismo.com/llms.txt
+# Ramallo Turismo — https://www.ramalloturismo.com
+# AI discovery file: https://www.ramalloturismo.com/llms.txt
 
 User-agent: *
 Allow: /
@@ -37,4 +37,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://ramalloturismo.com/sitemap.xml
+Sitemap: https://www.ramalloturismo.com/sitemap.xml
